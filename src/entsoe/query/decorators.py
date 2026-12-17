@@ -102,19 +102,15 @@ def check_response_type(func):
 
     Ensures that the decorated function returns a single httpx.Response object
     whose Content-Type header is either ``application/zip`` or ``text/xml``.
-    Raises UnknownResponseTypeError if the response type or Content-Type is not as
-    expected.
+    Unexpected response types are logged and treated as empty responses.
 
     Returns:
         The original Response object returned by the function if the type check
-        passes.
-    Raises:
-        UnknownResponseTypeError: If the return value is not a Response with
-        Content-Type ``application/zip`` or ``text/xml``.
+        passes, otherwise ``None``.
     """
 
     @wraps(func)
-    def type_check_wrapper(*args, **kwargs) -> Response:
+    def type_check_wrapper(*args, **kwargs) -> Response | None:
         logger.trace("check_response_type wrapper: Enter")
         response = func(*args, **kwargs)
 
@@ -122,9 +118,7 @@ def check_response_type(func):
             logger.error(
                 f"Unexpected response type: {response.headers.get('Content-Type')}"
             )
-            raise UnknownResponseTypeError(
-                f"Expected response with Content-Type 'application/zip' or 'text/xml', got '{response.headers.get('Content-Type')}'"
-            )
+            return None
         logger.trace("check_response_type wrapper: Exit")
         return response
 
@@ -150,6 +144,10 @@ def unzip(func):
         logger.trace("unzip_wrapper: Enter")
         # Call the original function to get the list of responses
         response_list = func(*args, **kwargs)
+
+        if not response_list:
+            logger.trace("unzip_wrapper: Exit without responses")
+            return []
 
         # Since query_core returns a list, get the first (and typically only) response
         response = response_list[0]
