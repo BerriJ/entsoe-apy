@@ -5,8 +5,6 @@ endpoints, each inheriting from GenerationParams and providing preset values for
 fixed parameters.
 """
 
-from typing import Optional
-
 from ..Base.Generation import Generation
 
 
@@ -38,9 +36,9 @@ class InstalledCapacityPerProductionType(Generation):
         period_end: int,
         in_domain: str,
         # Optional generation-specific parameters
-        psr_type: Optional[str] = None,
+        psr_type: str | None = None,
         # Additional common parameters
-        curve_type: str = "A01",
+        curve_type: str | None = "A01",
     ):
         """
         Initialize installed capacity per production type parameters.
@@ -89,7 +87,7 @@ class WaterReservoirsAndHydroStorage(Generation):
         period_end: int,
         in_domain: str,
         # Additional common parameters
-        curve_type: str = "A01",
+        curve_type: str | None = "A01",
     ):
         """
         Initialize water reservoirs and hydro storage parameters.
@@ -139,9 +137,9 @@ class ActualGenerationPerProductionType(Generation):
         period_end: int,
         in_domain: str,
         # Optional generation-specific parameters
-        psr_type: Optional[str] = None,
+        psr_type: str | None = None,
         # Additional common parameters
-        curve_type: str = "A01",
+        curve_type: str | None = "A01",
     ):
         """
         Initialize actual generation per production type parameters.
@@ -195,10 +193,10 @@ class ActualGenerationPerGenerationUnit(Generation):
         period_end: int,
         in_domain: str,
         # Optional generation-specific parameters
-        psr_type: Optional[str] = None,
-        registered_resource: Optional[str] = None,
+        psr_type: str | None = None,
+        registered_resource: str | None = None,
         # Additional common parameters
-        curve_type: str = "A01",
+        curve_type: str | None = "A01",
     ):
         """
         Initialize actual generation per generation unit parameters.
@@ -250,7 +248,7 @@ class GenerationForecastDayAhead(Generation):
         period_end: int,
         in_domain: str,
         # Additional common parameters
-        curve_type: str = "A01",
+        curve_type: str | None = "A01",
     ):
         """
         Initialize generation forecast day ahead parameters.
@@ -299,9 +297,9 @@ class GenerationForecastWindAndSolar(Generation):
         in_domain: str,
         # Optional generation-specific parameters
         process_type: str = "A01",  # Default to Day ahead
-        psr_type: Optional[str] = None,
+        psr_type: str | None = None,
         # Additional common parameters
-        curve_type: str = "A01",
+        curve_type: str | None = "A01",
     ):
         """
         Initialize generation forecast wind and solar parameters.
@@ -353,9 +351,9 @@ class InstalledCapacityPerProductionUnit(Generation):
         period_end: int,
         in_domain: str,
         # Optional generation-specific parameters
-        psr_type: Optional[str] = None,
+        psr_type: str | None = None,
         # Additional common parameters
-        curve_type: str = "A01",
+        curve_type: str | None = "A01",
     ):
         """
         Initialize installed capacity per production unit parameters.

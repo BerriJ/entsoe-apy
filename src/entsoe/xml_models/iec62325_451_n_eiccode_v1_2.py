@@ -1,8 +1,9 @@
 from __future__ import annotations
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import ConfigDict
 from xsdata.models.datatype import XmlDate
 from xsdata_pydantic.fields import field
+from xsdata_pydantic.models import BaseModel
 
 from .urn_entsoe_eu_wgedi_codelists import (
     CodingSchemeTypeList,
@@ -20,7 +21,6 @@ class ElectronicAddress(BaseModel):
         metadata={
             "type": "Element",
             "namespace": "urn:iec62325.351:tc57wg16:451-n:eicdocument:1:2",
-            "required": True,
             "max_length": 70,
         }
     )
@@ -35,7 +35,6 @@ class FunctionName(BaseModel):
         metadata={
             "type": "Element",
             "namespace": "urn:iec62325.351:tc57wg16:451-n:eicdocument:1:2",
-            "required": True,
             "max_length": 70,
         }
     )
@@ -87,7 +86,6 @@ class TelephoneNumber(BaseModel):
             "name": "ituPhone",
             "type": "Element",
             "namespace": "urn:iec62325.351:tc57wg16:451-n:eicdocument:1:2",
-            "required": True,
             "max_length": 15,
         }
     )
@@ -99,7 +97,6 @@ class TownDetail(BaseModel):
         metadata={
             "type": "Element",
             "namespace": "urn:iec62325.351:tc57wg16:451-n:eicdocument:1:2",
-            "required": True,
             "max_length": 35,
         }
     )
@@ -107,7 +104,6 @@ class TownDetail(BaseModel):
         metadata={
             "type": "Element",
             "namespace": "urn:iec62325.351:tc57wg16:451-n:eicdocument:1:2",
-            "required": True,
             "length": 2,
             "pattern": r"[A-Z]*",
         }
@@ -123,7 +119,6 @@ class ActionStatus(BaseModel):
         metadata={
             "type": "Element",
             "namespace": "urn:iec62325.351:tc57wg16:451-n:eicdocument:1:2",
-            "required": True,
         }
     )
 
@@ -134,17 +129,14 @@ class PartyIdString(BaseModel):
 
     model_config = ConfigDict(defer_build=True)
     value: str = field(
-        default="",
         metadata={
-            "required": True,
             "max_length": 16,
-        },
+        }
     )
     coding_scheme: CodingSchemeTypeList = field(
         metadata={
             "name": "codingScheme",
             "type": "Attribute",
-            "required": True,
         }
     )
 
@@ -156,7 +148,6 @@ class StreetAddress(BaseModel):
             "name": "streetDetail",
             "type": "Element",
             "namespace": "urn:iec62325.351:tc57wg16:451-n:eicdocument:1:2",
-            "required": True,
         }
     )
     postal_code: str = field(
@@ -164,7 +155,6 @@ class StreetAddress(BaseModel):
             "name": "postalCode",
             "type": "Element",
             "namespace": "urn:iec62325.351:tc57wg16:451-n:eicdocument:1:2",
-            "required": True,
             "max_length": 10,
         }
     )
@@ -173,7 +163,6 @@ class StreetAddress(BaseModel):
             "name": "townDetail",
             "type": "Element",
             "namespace": "urn:iec62325.351:tc57wg16:451-n:eicdocument:1:2",
-            "required": True,
         }
     )
     language: None | str = field(
@@ -228,7 +217,6 @@ class EiccodeMarketDocument(BaseModel):
             "name": "long_Names.name",
             "type": "Element",
             "namespace": "urn:iec62325.351:tc57wg16:451-n:eicdocument:1:2",
-            "required": True,
             "max_length": 100,
         }
     )
@@ -237,7 +225,6 @@ class EiccodeMarketDocument(BaseModel):
             "name": "display_Names.name",
             "type": "Element",
             "namespace": "urn:iec62325.351:tc57wg16:451-n:eicdocument:1:2",
-            "required": True,
             "max_length": 16,
             "pattern": r"([A-Z\-\+_0-9]+)",
         }
@@ -247,7 +234,6 @@ class EiccodeMarketDocument(BaseModel):
             "name": "lastRequest_DateAndOrTime.date",
             "type": "Element",
             "namespace": "urn:iec62325.351:tc57wg16:451-n:eicdocument:1:2",
-            "required": True,
         }
     )
     deactivation_requested_date_and_or_time_date: None | XmlDate = field(
@@ -362,7 +348,6 @@ class EicMarketDocument(BaseModel):
         metadata={
             "name": "mRID",
             "type": "Element",
-            "required": True,
             "max_length": 60,
         }
     )
@@ -370,7 +355,6 @@ class EicMarketDocument(BaseModel):
         metadata={
             "name": "revisionNumber",
             "type": "Element",
-            "required": True,
             "pattern": r"[1-9]([0-9]){0,2}",
         }
     )
@@ -378,7 +362,6 @@ class EicMarketDocument(BaseModel):
         metadata={
             "name": "type",
             "type": "Element",
-            "required": True,
         }
     )
     sender_market_participant_m_rid: None | PartyIdString = field(
@@ -413,7 +396,6 @@ class EicMarketDocument(BaseModel):
         metadata={
             "name": "createdDateTime",
             "type": "Element",
-            "required": True,
             "pattern": r"((([0-9]{4})[\-](0[13578]|1[02])[\-](0[1-9]|[12][0-9]|3[01])|([0-9]{4})[\-]((0[469])|(11))[\-](0[1-9]|[12][0-9]|30))T(([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9])Z)|(([13579][26][02468][048]|[13579][01345789](0)[48]|[13579][01345789][2468][048]|[02468][048][02468][048]|[02468][1235679](0)[48]|[02468][1235679][2468][048]|[0-9][0-9][13579][26])[\-](02)[\-](0[1-9]|1[0-9]|2[0-9])T(([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9])Z)|(([13579][26][02468][1235679]|[13579][01345789](0)[01235679]|[13579][01345789][2468][1235679]|[02468][048][02468][1235679]|[02468][1235679](0)[01235679]|[02468][1235679][2468][1235679]|[0-9][0-9][13579][01345789])[\-](02)[\-](0[1-9]|1[0-9]|2[0-8])T(([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9])Z)",
         }
     )

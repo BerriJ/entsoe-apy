@@ -2,9 +2,10 @@ from __future__ import annotations
 
 from decimal import Decimal
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import ConfigDict
 from xsdata.models.datatype import XmlDuration
 from xsdata_pydantic.fields import field
+from xsdata_pydantic.models import BaseModel
 
 from .urn_entsoe_eu_wgedi_codelists import (
     BusinessTypeList,
@@ -29,7 +30,6 @@ class EsmpDateTimeInterval(BaseModel):
         metadata={
             "type": "Element",
             "namespace": "urn:iec62325.351:tc57wg16:451-n:rgcesettlementdocument:1:0",
-            "required": True,
             "pattern": r"((([0-9]{4})[\-](0[13578]|1[02])[\-](0[1-9]|[12][0-9]|3[01])|([0-9]{4})[\-]((0[469])|(11))[\-](0[1-9]|[12][0-9]|30))T(([01][0-9]|2[0-3]):[0-5][0-9])Z)|(([13579][26][02468][048]|[13579][01345789](0)[48]|[13579][01345789][2468][048]|[02468][048][02468][048]|[02468][1235679](0)[48]|[02468][1235679][2468][048]|[0-9][0-9][13579][26])[\-](02)[\-](0[1-9]|1[0-9]|2[0-9])T(([01][0-9]|2[0-3]):[0-5][0-9])Z)|(([13579][26][02468][1235679]|[13579][01345789](0)[01235679]|[13579][01345789][2468][1235679]|[02468][048][02468][1235679]|[02468][1235679](0)[01235679]|[02468][1235679][2468][1235679]|[0-9][0-9][13579][01345789])[\-](02)[\-](0[1-9]|1[0-9]|2[0-8])T(([01][0-9]|2[0-3]):[0-5][0-9])Z)",
         }
     )
@@ -37,7 +37,6 @@ class EsmpDateTimeInterval(BaseModel):
         metadata={
             "type": "Element",
             "namespace": "urn:iec62325.351:tc57wg16:451-n:rgcesettlementdocument:1:0",
-            "required": True,
             "pattern": r"((([0-9]{4})[\-](0[13578]|1[02])[\-](0[1-9]|[12][0-9]|3[01])|([0-9]{4})[\-]((0[469])|(11))[\-](0[1-9]|[12][0-9]|30))T(([01][0-9]|2[0-3]):[0-5][0-9])Z)|(([13579][26][02468][048]|[13579][01345789](0)[48]|[13579][01345789][2468][048]|[02468][048][02468][048]|[02468][1235679](0)[48]|[02468][1235679][2468][048]|[0-9][0-9][13579][26])[\-](02)[\-](0[1-9]|1[0-9]|2[0-9])T(([01][0-9]|2[0-3]):[0-5][0-9])Z)|(([13579][26][02468][1235679]|[13579][01345789](0)[01235679]|[13579][01345789][2468][1235679]|[02468][048][02468][1235679]|[02468][1235679](0)[01235679]|[02468][1235679][2468][1235679]|[0-9][0-9][13579][01345789])[\-](02)[\-](0[1-9]|1[0-9]|2[0-8])T(([01][0-9]|2[0-3]):[0-5][0-9])Z)",
         }
     )
@@ -49,17 +48,14 @@ class AreaIdString(BaseModel):
 
     model_config = ConfigDict(defer_build=True)
     value: str = field(
-        default="",
         metadata={
-            "required": True,
             "max_length": 18,
-        },
+        }
     )
     coding_scheme: CodingSchemeTypeList = field(
         metadata={
             "name": "codingScheme",
             "type": "Attribute",
-            "required": True,
         }
     )
 
@@ -74,7 +70,6 @@ class DomainAccountAceTariffType(BaseModel):
             "name": "type",
             "type": "Element",
             "namespace": "urn:iec62325.351:tc57wg16:451-n:rgcesettlementdocument:1:0",
-            "required": True,
         }
     )
     opening_point_quantity: Decimal = field(
@@ -82,7 +77,6 @@ class DomainAccountAceTariffType(BaseModel):
             "name": "opening_Point.quantity",
             "type": "Element",
             "namespace": "urn:iec62325.351:tc57wg16:451-n:rgcesettlementdocument:1:0",
-            "required": True,
         }
     )
     closing_point_quantity: Decimal = field(
@@ -90,7 +84,6 @@ class DomainAccountAceTariffType(BaseModel):
             "name": "closing_Point.quantity",
             "type": "Element",
             "namespace": "urn:iec62325.351:tc57wg16:451-n:rgcesettlementdocument:1:0",
-            "required": True,
         }
     )
     compensation_point_quantity: None | Decimal = field(
@@ -106,7 +99,6 @@ class DomainAccountAceTariffType(BaseModel):
             "name": "measure_Unit.name",
             "type": "Element",
             "namespace": "urn:iec62325.351:tc57wg16:451-n:rgcesettlementdocument:1:0",
-            "required": True,
         }
     )
 
@@ -117,17 +109,14 @@ class MeasurementPointIdString(BaseModel):
 
     model_config = ConfigDict(defer_build=True)
     value: str = field(
-        default="",
         metadata={
-            "required": True,
             "max_length": 35,
-        },
+        }
     )
     coding_scheme: CodingSchemeTypeList = field(
         metadata={
             "name": "codingScheme",
             "type": "Attribute",
-            "required": True,
         }
     )
 
@@ -138,17 +127,14 @@ class PartyIdString(BaseModel):
 
     model_config = ConfigDict(defer_build=True)
     value: str = field(
-        default="",
         metadata={
-            "required": True,
             "max_length": 16,
-        },
+        }
     )
     coding_scheme: CodingSchemeTypeList = field(
         metadata={
             "name": "codingScheme",
             "type": "Attribute",
-            "required": True,
         }
     )
 
@@ -159,7 +145,6 @@ class Point(BaseModel):
         metadata={
             "type": "Element",
             "namespace": "urn:iec62325.351:tc57wg16:451-n:rgcesettlementdocument:1:0",
-            "required": True,
             "min_inclusive": 1,
             "max_inclusive": 999999,
         }
@@ -168,7 +153,6 @@ class Point(BaseModel):
         metadata={
             "type": "Element",
             "namespace": "urn:iec62325.351:tc57wg16:451-n:rgcesettlementdocument:1:0",
-            "required": True,
         }
     )
     secondary_quantity: Decimal = field(
@@ -176,7 +160,6 @@ class Point(BaseModel):
             "name": "secondaryQuantity",
             "type": "Element",
             "namespace": "urn:iec62325.351:tc57wg16:451-n:rgcesettlementdocument:1:0",
-            "required": True,
         }
     )
     ace_tariff_type_type: None | TarifTypeTypeList = field(
@@ -199,14 +182,12 @@ class SeriesPeriod(BaseModel):
             "name": "timeInterval",
             "type": "Element",
             "namespace": "urn:iec62325.351:tc57wg16:451-n:rgcesettlementdocument:1:0",
-            "required": True,
         }
     )
     resolution: XmlDuration = field(
         metadata={
             "type": "Element",
             "namespace": "urn:iec62325.351:tc57wg16:451-n:rgcesettlementdocument:1:0",
-            "required": True,
         }
     )
     point: list[Point] = field(
@@ -227,7 +208,6 @@ class TimeSeries(BaseModel):
             "name": "mRID",
             "type": "Element",
             "namespace": "urn:iec62325.351:tc57wg16:451-n:rgcesettlementdocument:1:0",
-            "required": True,
             "max_length": 35,
         }
     )
@@ -236,14 +216,12 @@ class TimeSeries(BaseModel):
             "name": "businessType",
             "type": "Element",
             "namespace": "urn:iec62325.351:tc57wg16:451-n:rgcesettlementdocument:1:0",
-            "required": True,
         }
     )
     product: EnergyProductTypeList = field(
         metadata={
             "type": "Element",
             "namespace": "urn:iec62325.351:tc57wg16:451-n:rgcesettlementdocument:1:0",
-            "required": True,
         }
     )
     subject_domain_m_rid: AreaIdString = field(
@@ -251,7 +229,6 @@ class TimeSeries(BaseModel):
             "name": "subject_Domain.mRID",
             "type": "Element",
             "namespace": "urn:iec62325.351:tc57wg16:451-n:rgcesettlementdocument:1:0",
-            "required": True,
         }
     )
     area_domain_m_rid: AreaIdString = field(
@@ -259,7 +236,6 @@ class TimeSeries(BaseModel):
             "name": "area_Domain.mRID",
             "type": "Element",
             "namespace": "urn:iec62325.351:tc57wg16:451-n:rgcesettlementdocument:1:0",
-            "required": True,
         }
     )
     market_evaluation_point_m_rid: None | MeasurementPointIdString = field(
@@ -275,7 +251,6 @@ class TimeSeries(BaseModel):
             "name": "measure_Unit.name",
             "type": "Element",
             "namespace": "urn:iec62325.351:tc57wg16:451-n:rgcesettlementdocument:1:0",
-            "required": True,
         }
     )
     period: list[SeriesPeriod] = field(
@@ -301,7 +276,6 @@ class RgcesettlementMarketDocument(BaseModel):
         metadata={
             "name": "mRID",
             "type": "Element",
-            "required": True,
             "max_length": 35,
         }
     )
@@ -309,7 +283,6 @@ class RgcesettlementMarketDocument(BaseModel):
         metadata={
             "name": "revisionNumber",
             "type": "Element",
-            "required": True,
             "pattern": r"[1-9]([0-9]){0,2}",
         }
     )
@@ -317,49 +290,42 @@ class RgcesettlementMarketDocument(BaseModel):
         metadata={
             "name": "type",
             "type": "Element",
-            "required": True,
         }
     )
     process_process_type: ProcessTypeList = field(
         metadata={
             "name": "process.processType",
             "type": "Element",
-            "required": True,
         }
     )
     sender_market_participant_m_rid: PartyIdString = field(
         metadata={
             "name": "sender_MarketParticipant.mRID",
             "type": "Element",
-            "required": True,
         }
     )
     sender_market_participant_market_role_type: RoleTypeList = field(
         metadata={
             "name": "sender_MarketParticipant.marketRole.type",
             "type": "Element",
-            "required": True,
         }
     )
     receiver_market_participant_m_rid: PartyIdString = field(
         metadata={
             "name": "receiver_MarketParticipant.mRID",
             "type": "Element",
-            "required": True,
         }
     )
     receiver_market_participant_market_role_type: RoleTypeList = field(
         metadata={
             "name": "receiver_MarketParticipant.marketRole.type",
             "type": "Element",
-            "required": True,
         }
     )
     created_date_time: str = field(
         metadata={
             "name": "createdDateTime",
             "type": "Element",
-            "required": True,
             "pattern": r"((([0-9]{4})[\-](0[13578]|1[02])[\-](0[1-9]|[12][0-9]|3[01])|([0-9]{4})[\-]((0[469])|(11))[\-](0[1-9]|[12][0-9]|30))T(([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9])Z)|(([13579][26][02468][048]|[13579][01345789](0)[48]|[13579][01345789][2468][048]|[02468][048][02468][048]|[02468][1235679](0)[48]|[02468][1235679][2468][048]|[0-9][0-9][13579][26])[\-](02)[\-](0[1-9]|1[0-9]|2[0-9])T(([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9])Z)|(([13579][26][02468][1235679]|[13579][01345789](0)[01235679]|[13579][01345789][2468][1235679]|[02468][048][02468][1235679]|[02468][1235679](0)[01235679]|[02468][1235679][2468][1235679]|[0-9][0-9][13579][01345789])[\-](02)[\-](0[1-9]|1[0-9]|2[0-8])T(([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9])Z)",
         }
     )
@@ -367,7 +333,6 @@ class RgcesettlementMarketDocument(BaseModel):
         metadata={
             "name": "recording_Period.timeInterval",
             "type": "Element",
-            "required": True,
         }
     )
     compensation_period_time_interval: None | EsmpDateTimeInterval = field(
@@ -381,7 +346,6 @@ class RgcesettlementMarketDocument(BaseModel):
         metadata={
             "name": "domain.mRID",
             "type": "Element",
-            "required": True,
         }
     )
     time_series: list[TimeSeries] = field(

@@ -2,7 +2,7 @@
   description = "ENTSO-E-apy Development Shell";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
+    nixpkgs.url = "github:r-ryantm/nixpkgs/auto-update/python3Packages.xsdata-pydantic";
   };
 
   outputs =

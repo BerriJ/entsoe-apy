@@ -51,6 +51,54 @@ class StandardAnalogTypeList(Enum):
     A40 = "Raise ramp rate"
     A41 = "Negative reference flow"
     A42 = "Negative flow due to non-costly remedial actions"
+    A43 = "Maximum flow from technical limits (F_max)"
+    A44 = "Maximum flow from flow-based domain limitations (MaxFlow)"
+    A45 = "Minimum flow from flow-based domain limitations (MinFlow)"
+    A46 = "Flow due to countertrading"
+
+
+class StandardAreaTypeList(Enum):
+    A01 = "Bidding Zone"
+    A02 = "Metering Grid Area"
+    A03 = "Capacity Calculation Region"
+    A04 = "Control Area"
+    A05 = "Coordination Center Zone"
+    A06 = "FRR Sharing Region"
+    A07 = "ITC"
+    A08 = "LFC Area"
+    A09 = "LFC Block"
+    A10 = "Local Market Area"
+    A11 = "Market Area"
+    A12 = "Outage Coordination Region"
+    A13 = "R G C E Interconnected Group"
+    A14 = "Regional Outage Area"
+    A15 = "Scheduling Area"
+    A16 = "Synchronous Area"
+    A17 = "Accounting Point"
+    A18 = "Connection Point"
+    A19 = "Exchange Point"
+    A20 = "Metering Point"
+    A21 = "Virtual Interconnection Points"
+    A22 = "Virtual Trading Points"
+    A23 = "AC/DC Convertor"
+    A24 = "Busbar Coupler"
+    A25 = "Compressor Station"
+    A26 = "Corridor"
+    A27 = "Flow Control Station"
+    A28 = "Gas Treatment Facility"
+    A29 = "Internal Line"
+    A30 = "Internal Tie-Line"
+    A31 = "Odorization Facility"
+    A32 = "Transformer"
+    A33 = "Endpoint"
+    A34 = "IT-system"
+    A35 = "IT-topic"
+    A36 = "Location"
+    A37 = "Busbar"
+    A38 = "Dynamic reactive power device"
+    A39 = "Harmonic Filter"
+    A40 = "Substation"
+    A41 = "Bidding Zone Border"
 
 
 class StandardAssetTypeList(Enum):
@@ -450,6 +498,7 @@ class StandardBusinessTypeList(Enum):
     C93 = "Permission administration details"
     C94 = "Maximum capacity value of AC border flow"
     C95 = "Initial forecast value of AC border flow"
+    C96 = "Forced outage (FO)"
 
 
 class StandardCategoryTypeList(Enum):
@@ -516,6 +565,26 @@ class StandardCodingSchemeTypeList(Enum):
     NSK = "Slovakia National coding scheme"
     NTR = "Turkey National coding scheme"
     NUA = "Ukraine National coding scheme"
+
+
+class StandardConnectionCategoryTypeList(Enum):
+    E03 = "Maximum voltage"
+    E04 = "High voltage"
+    E05 = "Medium voltage"
+    E06 = "Low voltage"
+    E07 = "High voltage / transformation"
+    E08 = "Medium voltage / transformation"
+    E09 = "Low voltage / transformation"
+    E10 = "Low pressure"
+    E11 = "High pressure"
+    E12 = "Medium pressure"
+
+
+class StandardCustomerTypeList(Enum):
+    A01 = "Household customer"
+    A02 = "Deceased household customer"
+    A03 = "Company customer"
+    A04 = "Estate company customer"
 
 
 class StandardCoordinateSystemTypeList(Enum):
@@ -860,6 +929,12 @@ class StandardMarketProductTypeList(Enum):
     A12 = "Remedial Action Cost Sharing Polluter Pays"
     A13 = "Static product"
     A14 = "Dynamic product"
+    A15 = "Deprecated (Redispatch)"
+    A16 = "Deprecated (Capacity Steering)"
+    A17 = "Specific mFRR product eligible for scheduled activation"
+    A18 = "Specific mFRR product eligible for direct and scheduled activation"
+    A19 = "Local mFRR product eligible for scheduled activation"
+    A20 = "Local mFRR product eligible for direct and scheduled activation"
 
 
 class StandardObjectAggregationTypeList(Enum):
@@ -985,6 +1060,7 @@ class StandardProcessTypeList(Enum):
     A73 = "Coordinated capacity calculation"
     A74 = "Access to metered data"
     A75 = "Permission administration"
+    A76 = "Congestion Management Settlement"
 
 
 class StandardQualityTypeList(Enum):
@@ -1165,6 +1241,9 @@ class StandardReasonCodeTypeList(Enum):
     B80 = "Termination"
     B81 = "No valid grid access contract"
     B82 = "Customer move-out"
+    B83 = "Capacity increased by TSO"
+    B84 = "Reference values applied"
+    B85 = "Reference missing or outdated"
 
 
 class StandardRightsTypeList(Enum):
@@ -1236,6 +1315,8 @@ class StandardRoleTypeList(Enum):
     A57 = "Data access provider"
     A58 = "Metered data administrator"
     A59 = "Permission administrator"
+    A60 = "Deprecated (Data Provider)"
+    WK = "Value added network provider"
 
 
 class StandardSettlementMethodTypeList(Enum):
@@ -1320,6 +1401,16 @@ class StandardStatusTypeList(Enum):
     A74 = "Validated"
     A75 = "Invalid"
     A76 = "Timed out"
+
+
+class StandardSubAreaTypeList(Enum):
+    A01 = "Regional"
+    A02 = "Industrial"
+    A03 = "Distribution"
+    A04 = "Non-concessional"
+    A05 = "Production"
+    A06 = "Transmission (main/central grid)"
+    A07 = "Sub-Grid Area"
 
 
 class StandardTarifTypeTypeList(Enum):
@@ -1433,6 +1524,7 @@ class StandardUnitSymbol(Enum):
     MVA = "megavolt-ampere"
     OHM = "Ohm"
     P1 = "Percent"
+    Q35 = "megawatts per minute"
 
 
 class StandardDocumentTypeList(Enum):

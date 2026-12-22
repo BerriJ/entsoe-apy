@@ -4,7 +4,7 @@ This module contains specialized parameter classes for different Market data end
 each inheriting from MarketParams and providing preset values for fixed parameters.
 """
 
-from typing import Literal, Optional
+from typing import Literal
 
 from ..Base.Market import Market
 
@@ -32,7 +32,7 @@ class ImplicitFlowBasedAllocationsCongestionIncome(Market):
         out_domain: str,
         contract_market_agreement_type: Literal["A01", "A07"] = "A01",
         # Additional common parameters
-        curve_type: str = "A01",
+        curve_type: str | None = "A01",
     ):
         """
         Initialize congestion income parameters.
@@ -85,7 +85,7 @@ class TotalNominatedCapacity(Market):
         in_domain: str,
         out_domain: str,
         # Additional common parameters
-        curve_type: str = "A01",
+        curve_type: str | None = "A01",
     ):
         """
         Initialize total nominated capacity parameters.
@@ -134,10 +134,10 @@ class ImplicitAllocationsOfferedCapacity(Market):
         in_domain: str,
         out_domain: str,
         contract_market_agreement_type: Literal["A01", "A07"] = "A01",
-        update_date_and_or_time: Optional[str] = None,
-        classification_sequence_position: Optional[int] = None,
+        update_date_and_or_time: str | None = None,
+        classification_sequence_position: int | None = None,
         # Additional common parameters
-        curve_type: str = "A01",
+        curve_type: str | None = "A01",
     ):
         """
         Initialize implicit allocations offered transfer capacity parameters.
@@ -198,11 +198,11 @@ class EnergyPrices(Market):
         period_end: int,
         in_domain: str,
         out_domain: str,
-        contract_market_agreement_type: Optional[Literal["A01", "A07"]] = None,
-        classification_sequence_position: Optional[int] = None,
+        contract_market_agreement_type: Literal["A01", "A07"] | None = None,
+        classification_sequence_position: int | None = None,
         # Additional common parameters
         offset: int = 0,
-        curve_type: str = "A01",
+        curve_type: str | None = "A01",
     ):
         """
         Initialize energy prices parameters.
@@ -270,9 +270,9 @@ class TotalCapacityAllocated(Market):
             "A01", "A02", "A03", "A04", "A06", "A07", "A08"
         ],
         # Optional parameters
-        auction_category: Optional[Literal["A01", "A02", "A03", "A04"]] = None,
+        auction_category: Literal["A01", "A02", "A03", "A04"] | None = None,
         # Additional common parameters
-        curve_type: str = "A01",
+        curve_type: str | None = "A01",
     ):
         """
         Initialize total capacity already allocated parameters.
@@ -326,10 +326,10 @@ class ExplicitAllocationsOfferedCapacity(Market):
         in_domain: str,
         out_domain: str,
         contract_market_agreement_type: Literal["A01", "A07"] = "A01",
-        auction_category: Optional[str] = None,
-        classification_sequence_position: Optional[int] = None,
+        auction_category: str | None = None,
+        classification_sequence_position: int | None = None,
         # Additional common parameters
-        curve_type: str = "A01",
+        curve_type: str | None = "A01",
     ):
         """
         Initialize explicit allocations offered transfer capacity parameters.
@@ -501,11 +501,11 @@ class ContinuousAllocationsOfferedCapacity(Market):
         document_type: Literal["A31", "B33"],
         # Continuous is typically intraday
         contract_market_agreement_type: Literal["A07"] = "A07",
-        business_type: Optional[str] = None,
-        update_date_and_or_time: Optional[str] = None,
+        business_type: str | None = None,
+        update_date_and_or_time: str | None = None,
         # Additional common parameters
         offset: int = 0,
-        curve_type: str = "A01",
+        curve_type: str | None = "A01",
     ):
         """
         Initialize continuous allocations offered transfer capacity parameters.
@@ -570,10 +570,10 @@ class ExplicitAllocationsUseTransferCapacity(Market):
             "A01", "A02", "A03", "A04", "A06", "A07", "A08"
         ],
         business_type: Literal["A43", "B05"],
-        auction_category: Optional[str] = None,
-        classification_sequence_position: Optional[int] = None,
+        auction_category: str | None = None,
+        classification_sequence_position: int | None = None,
         # Additional common parameters
-        curve_type: str = "A01",
+        curve_type: str | None = "A01",
     ):
         """
         Initialize explicit allocations use of transfer capacity parameters.
@@ -639,7 +639,7 @@ class ExplicitAllocationsAuctionRevenue(Market):
             "A01", "A02", "A03", "A04", "A06", "A07", "A08"
         ] = "A01",
         # Additional common parameters
-        curve_type: str = "A01",
+        curve_type: str | None = "A01",
     ):
         """
         Initialize explicit allocations auction revenue parameters.
@@ -695,10 +695,10 @@ class TransferCapacitiesThirdCountriesExplicit(Market):
         contract_market_agreement_type: Literal[
             "A01", "A02", "A03", "A04", "A06", "A07", "A08"
         ] = "A07",
-        auction_category: Optional[str] = None,
-        classification_sequence_position: Optional[int] = None,
+        auction_category: str | None = None,
+        classification_sequence_position: int | None = None,
         # Additional common parameters
-        curve_type: str = "A01",
+        curve_type: str | None = "A01",
     ):
         """
         Initialize transfer capacities allocated with third countries parameters.
@@ -757,7 +757,7 @@ class ImplicitAuctionNetPositions(Market):
         out_domain: str,
         contract_market_agreement_type: Literal["A01", "A05", "A07"] = "A07",
         # Additional common parameters
-        curve_type: str = "A01",
+        curve_type: str | None = "A01",
     ):
         """
         Initialize implicit auction net positions parameters.

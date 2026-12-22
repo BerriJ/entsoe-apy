@@ -1,5 +1,7 @@
 #!/bin/sh
 
+set -eu
+
 echo "Downloading XSD files..."
 python3 misc/download_xsd.py
 echo "Extracting XSD files..."
@@ -14,8 +16,12 @@ echo "Cleaning up..."
 rm -R xml_models
 
 echo "Regenerating code dictionaries..."
-python3 misc/generate-code-dicts.py
+python3 misc/generate_code_dicts.py
 echo "Regenerating codes __init__.py ..."
 python3 misc/generate_codes_init.py
+
+# Ruff
+ruff check --fix src/
+ruff format src/
 
 echo "Regeneration complete."

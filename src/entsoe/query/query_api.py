@@ -22,7 +22,7 @@ from .decorators import (
 @check_if_banned
 @check_service_unavailable
 @rate_limit(max_calls=380, period=60)
-def query_core(params: dict) -> Response:
+def query_core(params: dict) -> Response | None:
     """
     Core function to make HTTP requests to the ENTSO-E API.
 
@@ -33,8 +33,7 @@ def query_core(params: dict) -> Response:
         params: Dictionary of query parameters for the API request
 
     Returns:
-        List containing a single HTTP Response object. Returned as a list
-        to maintain consistency with decorators that may return multiple responses.
+        The HTTP Response object, or ``None`` if its content type is unexpected.
     """
     logger.trace("query_core: Enter")
     config = get_config()
@@ -79,7 +78,7 @@ def fetch_responses(params: dict) -> list[Response]:
     logger.trace("fetch_responses: Enter")
     response = query_core(params)
     logger.trace("fetch_responses: Exit")
-    return [response]
+    return [response] if response is not None else []
 
 
 @handle_parse_error

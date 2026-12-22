@@ -1,16 +1,14 @@
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 import inspect
 from xml.etree import ElementTree as ET
 
-import entsoe.xml_models as xml_models
+from entsoe import xml_models
 
 from ..config.config import logger
 
 
 class RangeLimitError(Exception):
     """Raised when the requested date range exceeds API limits."""
-
-    pass
 
 
 def parse_entsoe_datetime(date_int: int) -> datetime:
@@ -24,7 +22,7 @@ def parse_entsoe_datetime(date_int: int) -> datetime:
         datetime object
     """
     date_str = str(date_int)
-    return datetime.strptime(date_str, "%Y%m%d%H%M")
+    return datetime.strptime(date_str, "%Y%m%d%H%M").replace(tzinfo=UTC)
 
 
 def format_entsoe_datetime(dt: datetime) -> int:
@@ -44,7 +42,7 @@ def format_entsoe_datetime(dt: datetime) -> int:
         Date in YYYYMMDDHHMM format as integer
     """
     if dt.tzinfo is not None:
-        utc_timestamp = dt.astimezone(timezone.utc)
+        utc_timestamp = dt.astimezone(UTC)
         return int(utc_timestamp.strftime("%Y%m%d%H%M"))
     else:
         # Assume naive timestamps are in UTC
@@ -147,9 +145,12 @@ def extract_namespace_and_find_classes(response) -> tuple[str, type]:
 
     # Get all classes from the xml_models module
     for name, obj in inspect.getmembers(xml_models, inspect.isclass):
-        if hasattr(obj, "Meta") and hasattr(obj.Meta, "namespace"):
-            if obj.Meta.namespace == namespace:
-                matching_classes.append((name, obj))
+        if (
+            hasattr(obj, "Meta")
+            and hasattr(obj.Meta, "namespace")
+            and obj.Meta.namespace == namespace
+        ):
+            matching_classes.append((name, obj))
 
     logger.trace(f"Found {len(matching_classes)} matching classes for namespace")
 

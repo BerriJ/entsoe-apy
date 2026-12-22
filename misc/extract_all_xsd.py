@@ -1,40 +1,67 @@
 import os
+from pathlib import Path
 import shutil
+import tempfile
 import zipfile
 
-# Configuration
-zip_file_path = "xsd_schema.zip"  # The file you downloaded in step 1
-output_folder = "xsd"
+import py7zr
 
-# 1. Create the output folder if it doesn't exist
-os.makedirs(output_folder, exist_ok=True)
+ARCHIVE_PATH = Path("xsd_schema.zip")
+OUTPUT_FOLDER = Path("xsd")
 
-print(f"Opening {zip_file_path}...")
 
-# 2. Open the ZIP file
-with zipfile.ZipFile(zip_file_path, "r") as zip_ref:
-    # Loop through every item inside the zip
-    for member in zip_ref.infolist():
-        # Skip directories, we only want files
-        if member.is_dir():
-            continue
+def extract_archive(archive_path: Path, destination: Path) -> None:
+    if zipfile.is_zipfile(archive_path):
+        with zipfile.ZipFile(archive_path) as archive:
+            archive.extractall(destination)
+    elif py7zr.is_7zfile(archive_path):
+        with py7zr.SevenZipFile(archive_path, mode="r") as archive:
+            archive.extractall(destination)
+    else:
+        raise ValueError(f"Unsupported archive format: {archive_path}")
 
-        # 3. Get the filename only (stripping away the folder path)
-        # e.g., "nested/folder/report.pdf" becomes just "report.pdf"
-        filename = os.path.basename(member.filename)
 
-        # Skip system files or empty names if any exist
-        if not filename:
-            continue
+def extract_all_xsd(
+    archive_path: Path = ARCHIVE_PATH, output_folder: Path = OUTPUT_FOLDER
+) -> list[str]:
+    archive_path = Path(archive_path)
+    output_folder = Path(output_folder)
+    output_folder.parent.mkdir(parents=True, exist_ok=True)
 
-        # 4. Define the final path (flattened)
-        target_path = os.path.join(output_folder, filename)
+    print(f"Opening {archive_path}...")
 
-        # 5. Extract the file content and write it to the new location
-        # We use shutil.copyfileobj for efficiency with large files
-        with zip_ref.open(member) as source, open(target_path, "wb") as target:
-            shutil.copyfileobj(source, target)
+    with tempfile.TemporaryDirectory(
+        dir=output_folder.parent, prefix=f".{output_folder.name}-"
+    ) as tmp_dir:
+        tmp_path = Path(tmp_dir)
+        extracted_folder = tmp_path / "extracted"
+        flattened_folder = tmp_path / "flattened"
+        extracted_folder.mkdir()
+        flattened_folder.mkdir()
 
+        extract_archive(archive_path, extracted_folder)
+
+        filenames: list[str] = []
+        for root, _, files in os.walk(extracted_folder):
+            for filename in files:
+                target_path = flattened_folder / filename
+                if target_path.exists():
+                    raise ValueError(f"Archive contains duplicate filename: {filename}")
+                shutil.copyfile(Path(root) / filename, target_path)
+                filenames.append(filename)
+
+        if not filenames:
+            raise ValueError(f"Archive contains no files: {archive_path}")
+
+        if output_folder.exists():
+            shutil.rmtree(output_folder)
+        flattened_folder.replace(output_folder)
+
+    for filename in sorted(filenames):
         print(f"Extracted: {filename}")
+    print("All files extracted successfully!")
+    return filenames
 
-print("All files extracted successfully!")
+
+if __name__ == "__main__":
+    extract_all_xsd()

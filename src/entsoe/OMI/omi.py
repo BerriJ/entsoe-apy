@@ -1,4 +1,4 @@
-from typing import Literal, Optional
+from typing import Literal
 
 from ..Base.Base import Base
 
@@ -13,14 +13,14 @@ class OMI(Base):
     def __init__(
         self,
         control_area_domain: str,  # Required - EIC code of Scheduling Area
-        period_start: Optional[int] = None,
-        period_end: Optional[int] = None,
+        period_start: int | None = None,
+        period_end: int | None = None,
         # Alternative period parameters for update-based queries
-        period_start_update: Optional[int] = None,
-        period_end_update: Optional[int] = None,
+        period_start_update: int | None = None,
+        period_end_update: int | None = None,
         # Optional parameters for OMI queries
-        doc_status: Optional[Literal["A05", "A09", "A13"]] = None,
-        m_rid: Optional[str] = None,
+        doc_status: Literal["A02", "A05", "A09", "A13"] | None = None,
+        m_rid: str | None = None,
         # Additional common parameters
         offset: int = 0,
     ):
@@ -38,14 +38,14 @@ class OMI(Base):
                                mandatory if period_start and period_end not defined)
             period_end_update: End of update period (YYYYMMDDHHMM format,
                              mandatory if period_start and period_end not defined)
-            doc_status: Document status (A05=Active, A09=Cancelled, A13=Withdrawn)
+            doc_status: Document status (A02: Final, A05=Active, A09=Cancelled, A13=Withdrawn)
             m_rid: Message ID - if included, individual versions of particular
                   event are queried using rest of parameters
             offset: Offset for pagination (allows downloading more than 200 docs,
                    offset ∈ [0,4800] so paging restricted to 5000 docs max)
 
         Raises:
-            ValueError: If doc_status is not one of A05, A09, A13
+            ValueError: If doc_status is not one of A02, A05, A09, A13
             ValueError: If neither (period_start, period_end) nor
                        (period_start_update, period_end_update) are provided
 
@@ -62,7 +62,7 @@ class OMI(Base):
         """
         # Validate doc_status if provided
         if doc_status is not None:
-            valid_statuses = ["A05", "A09", "A13"]
+            valid_statuses = ["A02", "A05", "A09", "A13"]
             if doc_status not in valid_statuses:
                 raise ValueError(
                     f"doc_status must be one of {valid_statuses}, got: {doc_status}"

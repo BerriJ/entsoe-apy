@@ -26,37 +26,25 @@ offset_increment_ctx: ContextVar[int] = ContextVar("offset_increment")
 class AcknowledgementDocumentError(Exception):
     """Raised when the API returns an acknowledgement document indicating an error."""
 
-    pass
-
 
 class ServiceUnavailableError(Exception):
     """Raised when the ENTSO-E API returns a 503 Service Unavailable status."""
-
-    pass
 
 
 class BadGatewayError(Exception):
     """Raised when the ENTSO-E API returns a 502 Bad Gateway status."""
 
-    pass
-
 
 class GotBannedError(Exception):
     """Raised when the ENTSO-E API returns a 429 requester banned status."""
-
-    pass
 
 
 class UnexpectedError(Exception):
     """Raised when the ENTSO-E API returns an unexpected error."""
 
-    pass
-
 
 class UnknownResponseTypeError(Exception):
     """Raised when the return type of a function is not as expected."""
-
-    pass
 
 
 class ContextPropagatingThreadPoolExecutor(ThreadPoolExecutor):
@@ -114,19 +102,15 @@ def check_response_type(func):
 
     Ensures that the decorated function returns a single httpx.Response object
     whose Content-Type header is either ``application/zip`` or ``text/xml``.
-    Raises UnknownResponseTypeError if the response type or Content-Type is not as
-    expected.
+    Unexpected response types are logged and treated as empty responses.
 
     Returns:
         The original Response object returned by the function if the type check
-        passes.
-    Raises:
-        UnknownResponseTypeError: If the return value is not a Response with
-        Content-Type ``application/zip`` or ``text/xml``.
+        passes, otherwise ``None``.
     """
 
     @wraps(func)
-    def type_check_wrapper(*args, **kwargs) -> Response:
+    def type_check_wrapper(*args, **kwargs) -> Response | None:
         logger.trace("check_response_type wrapper: Enter")
         response = func(*args, **kwargs)
 
@@ -134,9 +118,7 @@ def check_response_type(func):
             logger.error(
                 f"Unexpected response type: {response.headers.get('Content-Type')}"
             )
-            raise UnknownResponseTypeError(
-                f"Expected response with Content-Type 'application/zip' or 'text/xml', got '{response.headers.get('Content-Type')}'"
-            )
+            return None
         logger.trace("check_response_type wrapper: Exit")
         return response
 
@@ -162,6 +144,10 @@ def unzip(func):
         logger.trace("unzip_wrapper: Enter")
         # Call the original function to get the list of responses
         response_list = func(*args, **kwargs)
+
+        if not response_list:
+            logger.trace("unzip_wrapper: Exit without responses")
+            return []
 
         # Since query_core returns a list, get the first (and typically only) response
         response = response_list[0]
@@ -332,7 +318,7 @@ def handle_acknowledgement(func):
                 logger.info("Acknowledgement: No matching data found")
                 logger.trace("handle_acknowledgement wrapper: Exit with None")
                 return None
-            elif "Unexpected error occurred" in reason:
+            elif "unexpected error occurred" in reason.lower():
                 logger.info(reason)
                 raise UnexpectedError("Acknowledgement: Unexpected error occurred.")
             elif "502 Bad Gateway" in reason:
@@ -563,7 +549,7 @@ def handle_parse_error(func):
     return parse_error_wrapper
 
 
-def rate_limit(max_calls: int, period: float | int):
+def rate_limit(max_calls: int, period: float):
     """
     Decorator that enforces a rate limit on function calls.
 

@@ -2,9 +2,10 @@ from __future__ import annotations
 
 from decimal import Decimal
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import ConfigDict
 from xsdata.models.datatype import XmlDuration
 from xsdata_pydantic.fields import field
+from xsdata_pydantic.models import BaseModel
 
 from .urn_entsoe_eu_wgedi_codelists import (
     AnalogTypeList,
@@ -34,7 +35,6 @@ class EsmpDateTimeInterval(BaseModel):
         metadata={
             "type": "Element",
             "namespace": "urn:iec62325.351:tc57wg16:451-n:CRACdocument:1:1",
-            "required": True,
             "pattern": r"((([0-9]{4})[\-](0[13578]|1[02])[\-](0[1-9]|[12][0-9]|3[01])|([0-9]{4})[\-]((0[469])|(11))[\-](0[1-9]|[12][0-9]|30))T(([01][0-9]|2[0-3]):[0-5][0-9])Z)|(([13579][26][02468][048]|[13579][01345789](0)[48]|[13579][01345789][2468][048]|[02468][048][02468][048]|[02468][1235679](0)[48]|[02468][1235679][2468][048]|[0-9][0-9][13579][26])[\-](02)[\-](0[1-9]|1[0-9]|2[0-9])T(([01][0-9]|2[0-3]):[0-5][0-9])Z)|(([13579][26][02468][1235679]|[13579][01345789](0)[01235679]|[13579][01345789][2468][1235679]|[02468][048][02468][1235679]|[02468][1235679](0)[01235679]|[02468][1235679][2468][1235679]|[0-9][0-9][13579][01345789])[\-](02)[\-](0[1-9]|1[0-9]|2[0-8])T(([01][0-9]|2[0-3]):[0-5][0-9])Z)",
         }
     )
@@ -42,7 +42,6 @@ class EsmpDateTimeInterval(BaseModel):
         metadata={
             "type": "Element",
             "namespace": "urn:iec62325.351:tc57wg16:451-n:CRACdocument:1:1",
-            "required": True,
             "pattern": r"((([0-9]{4})[\-](0[13578]|1[02])[\-](0[1-9]|[12][0-9]|3[01])|([0-9]{4})[\-]((0[469])|(11))[\-](0[1-9]|[12][0-9]|30))T(([01][0-9]|2[0-3]):[0-5][0-9])Z)|(([13579][26][02468][048]|[13579][01345789](0)[48]|[13579][01345789][2468][048]|[02468][048][02468][048]|[02468][1235679](0)[48]|[02468][1235679][2468][048]|[0-9][0-9][13579][26])[\-](02)[\-](0[1-9]|1[0-9]|2[0-9])T(([01][0-9]|2[0-3]):[0-5][0-9])Z)|(([13579][26][02468][1235679]|[13579][01345789](0)[01235679]|[13579][01345789][2468][1235679]|[02468][048][02468][1235679]|[02468][1235679](0)[01235679]|[02468][1235679][2468][1235679]|[0-9][0-9][13579][01345789])[\-](02)[\-](0[1-9]|1[0-9]|2[0-8])T(([01][0-9]|2[0-3]):[0-5][0-9])Z)",
         }
     )
@@ -57,7 +56,6 @@ class ActionStatus(BaseModel):
         metadata={
             "type": "Element",
             "namespace": "urn:iec62325.351:tc57wg16:451-n:CRACdocument:1:1",
-            "required": True,
         }
     )
 
@@ -69,7 +67,6 @@ class Analog(BaseModel):
             "name": "measurementType",
             "type": "Element",
             "namespace": "urn:iec62325.351:tc57wg16:451-n:CRACdocument:1:1",
-            "required": True,
         }
     )
     unit_symbol: UnitSymbol = field(
@@ -77,7 +74,6 @@ class Analog(BaseModel):
             "name": "unitSymbol",
             "type": "Element",
             "namespace": "urn:iec62325.351:tc57wg16:451-n:CRACdocument:1:1",
-            "required": True,
         }
     )
     positive_flow_in: None | IndicatorTypeList = field(
@@ -93,7 +89,6 @@ class Analog(BaseModel):
             "name": "analogValues.value",
             "type": "Element",
             "namespace": "urn:iec62325.351:tc57wg16:451-n:CRACdocument:1:1",
-            "required": True,
             "pattern": r"([0-9]*\.?[0-9]*)",
         }
     )
@@ -113,17 +108,14 @@ class AreaIdString(BaseModel):
 
     model_config = ConfigDict(defer_build=True)
     value: str = field(
-        default="",
         metadata={
-            "required": True,
             "max_length": 18,
-        },
+        }
     )
     coding_scheme: CodingSchemeTypeList = field(
         metadata={
             "name": "codingScheme",
             "type": "Attribute",
-            "required": True,
         }
     )
 
@@ -134,17 +126,14 @@ class MeasurementPointIdString(BaseModel):
 
     model_config = ConfigDict(defer_build=True)
     value: str = field(
-        default="",
         metadata={
-            "required": True,
             "max_length": 35,
-        },
+        }
     )
     coding_scheme: CodingSchemeTypeList = field(
         metadata={
             "name": "codingScheme",
             "type": "Attribute",
-            "required": True,
         }
     )
 
@@ -155,17 +144,14 @@ class PartyIdString(BaseModel):
 
     model_config = ConfigDict(defer_build=True)
     value: str = field(
-        default="",
         metadata={
-            "required": True,
             "max_length": 16,
-        },
+        }
     )
     coding_scheme: CodingSchemeTypeList = field(
         metadata={
             "name": "codingScheme",
             "type": "Attribute",
-            "required": True,
         }
     )
 
@@ -176,7 +162,6 @@ class Reason(BaseModel):
         metadata={
             "type": "Element",
             "namespace": "urn:iec62325.351:tc57wg16:451-n:CRACdocument:1:1",
-            "required": True,
         }
     )
     text: None | str = field(
@@ -195,17 +180,14 @@ class ResourceIdString(BaseModel):
 
     model_config = ConfigDict(defer_build=True)
     value: str = field(
-        default="",
         metadata={
-            "required": True,
             "max_length": 60,
-        },
+        }
     )
     coding_scheme: CodingSchemeTypeList = field(
         metadata={
             "name": "codingScheme",
             "type": "Attribute",
-            "required": True,
         }
     )
 
@@ -242,7 +224,6 @@ class ContingencyRegisteredResource(BaseModel):
             "name": "mRID",
             "type": "Element",
             "namespace": "urn:iec62325.351:tc57wg16:451-n:CRACdocument:1:1",
-            "required": True,
         }
     )
     name: None | str = field(
@@ -280,7 +261,6 @@ class MonitoredRegisteredResource(BaseModel):
             "name": "mRID",
             "type": "Element",
             "namespace": "urn:iec62325.351:tc57wg16:451-n:CRACdocument:1:1",
-            "required": True,
         }
     )
     name: None | str = field(
@@ -342,7 +322,6 @@ class PartyMarketParticipant(BaseModel):
             "name": "mRID",
             "type": "Element",
             "namespace": "urn:iec62325.351:tc57wg16:451-n:CRACdocument:1:1",
-            "required": True,
         }
     )
 
@@ -354,7 +333,6 @@ class RegisteredResource(BaseModel):
             "name": "mRID",
             "type": "Element",
             "namespace": "urn:iec62325.351:tc57wg16:451-n:CRACdocument:1:1",
-            "required": True,
         }
     )
     name: None | str = field(
@@ -369,7 +347,6 @@ class RegisteredResource(BaseModel):
             "name": "pSRType.psrType",
             "type": "Element",
             "namespace": "urn:iec62325.351:tc57wg16:451-n:CRACdocument:1:1",
-            "required": True,
         }
     )
     in_domain_m_rid: None | AreaIdString = field(
@@ -393,7 +370,6 @@ class RegisteredResource(BaseModel):
             "name": "marketObjectStatus.status",
             "type": "Element",
             "namespace": "urn:iec62325.351:tc57wg16:451-n:CRACdocument:1:1",
-            "required": True,
         }
     )
     resource_capacity_maximum_capacity: None | Decimal = field(
@@ -440,7 +416,6 @@ class SharedDomain(BaseModel):
             "name": "mRID",
             "type": "Element",
             "namespace": "urn:iec62325.351:tc57wg16:451-n:CRACdocument:1:1",
-            "required": True,
         }
     )
 
@@ -455,7 +430,6 @@ class AdditionalConstraintSeries(BaseModel):
             "name": "mRID",
             "type": "Element",
             "namespace": "urn:iec62325.351:tc57wg16:451-n:CRACdocument:1:1",
-            "required": True,
             "max_length": 35,
         }
     )
@@ -464,7 +438,6 @@ class AdditionalConstraintSeries(BaseModel):
             "name": "businessType",
             "type": "Element",
             "namespace": "urn:iec62325.351:tc57wg16:451-n:CRACdocument:1:1",
-            "required": True,
         }
     )
     name: None | str = field(
@@ -479,7 +452,6 @@ class AdditionalConstraintSeries(BaseModel):
             "name": "in_Domain.mRID",
             "type": "Element",
             "namespace": "urn:iec62325.351:tc57wg16:451-n:CRACdocument:1:1",
-            "required": True,
         }
     )
     out_domain_m_rid: AreaIdString = field(
@@ -487,7 +459,6 @@ class AdditionalConstraintSeries(BaseModel):
             "name": "out_Domain.mRID",
             "type": "Element",
             "namespace": "urn:iec62325.351:tc57wg16:451-n:CRACdocument:1:1",
-            "required": True,
         }
     )
     measurement_unit_name: UnitOfMeasureTypeList = field(
@@ -495,7 +466,6 @@ class AdditionalConstraintSeries(BaseModel):
             "name": "measurement_Unit.name",
             "type": "Element",
             "namespace": "urn:iec62325.351:tc57wg16:451-n:CRACdocument:1:1",
-            "required": True,
         }
     )
     quantity_quantity: Decimal = field(
@@ -503,7 +473,6 @@ class AdditionalConstraintSeries(BaseModel):
             "name": "quantity.quantity",
             "type": "Element",
             "namespace": "urn:iec62325.351:tc57wg16:451-n:CRACdocument:1:1",
-            "required": True,
         }
     )
     registered_resource: list[AdditionalConstraintRegisteredResource] = field(
@@ -526,7 +495,6 @@ class ContingencySeries(BaseModel):
             "name": "mRID",
             "type": "Element",
             "namespace": "urn:iec62325.351:tc57wg16:451-n:CRACdocument:1:1",
-            "required": True,
             "max_length": 35,
         }
     )
@@ -559,7 +527,6 @@ class RemedialActionSeries(BaseModel):
             "name": "mRID",
             "type": "Element",
             "namespace": "urn:iec62325.351:tc57wg16:451-n:CRACdocument:1:1",
-            "required": True,
             "max_length": 35,
         }
     )
@@ -575,7 +542,6 @@ class RemedialActionSeries(BaseModel):
             "name": "businessType",
             "type": "Element",
             "namespace": "urn:iec62325.351:tc57wg16:451-n:CRACdocument:1:1",
-            "required": True,
         }
     )
     measurement_unit_name: None | UnitOfMeasureTypeList = field(
@@ -591,7 +557,6 @@ class RemedialActionSeries(BaseModel):
             "name": "applicationMode_MarketObjectStatus.status",
             "type": "Element",
             "namespace": "urn:iec62325.351:tc57wg16:451-n:CRACdocument:1:1",
-            "required": True,
         }
     )
     availability_market_object_status_status: None | StatusTypeList = field(
@@ -653,7 +618,6 @@ class Series(BaseModel):
             "name": "mRID",
             "type": "Element",
             "namespace": "urn:iec62325.351:tc57wg16:451-n:CRACdocument:1:1",
-            "required": True,
             "max_length": 35,
         }
     )
@@ -662,7 +626,6 @@ class Series(BaseModel):
             "name": "businessType",
             "type": "Element",
             "namespace": "urn:iec62325.351:tc57wg16:451-n:CRACdocument:1:1",
-            "required": True,
         }
     )
     name: None | str = field(
@@ -728,7 +691,6 @@ class Point(BaseModel):
         metadata={
             "type": "Element",
             "namespace": "urn:iec62325.351:tc57wg16:451-n:CRACdocument:1:1",
-            "required": True,
             "min_inclusive": 1,
             "max_inclusive": 999999,
         }
@@ -762,14 +724,12 @@ class SeriesPeriod(BaseModel):
             "name": "timeInterval",
             "type": "Element",
             "namespace": "urn:iec62325.351:tc57wg16:451-n:CRACdocument:1:1",
-            "required": True,
         }
     )
     resolution: XmlDuration = field(
         metadata={
             "type": "Element",
             "namespace": "urn:iec62325.351:tc57wg16:451-n:CRACdocument:1:1",
-            "required": True,
         }
     )
     point: list[Point] = field(
@@ -790,7 +750,6 @@ class TimeSeries(BaseModel):
             "name": "mRID",
             "type": "Element",
             "namespace": "urn:iec62325.351:tc57wg16:451-n:CRACdocument:1:1",
-            "required": True,
             "max_length": 35,
         }
     )
@@ -799,7 +758,6 @@ class TimeSeries(BaseModel):
             "name": "businessType",
             "type": "Element",
             "namespace": "urn:iec62325.351:tc57wg16:451-n:CRACdocument:1:1",
-            "required": True,
         }
     )
     curve_type: CurveTypeList = field(
@@ -807,7 +765,6 @@ class TimeSeries(BaseModel):
             "name": "curveType",
             "type": "Element",
             "namespace": "urn:iec62325.351:tc57wg16:451-n:CRACdocument:1:1",
-            "required": True,
         }
     )
     in_domain_m_rid: None | AreaIdString = field(
@@ -855,7 +812,6 @@ class CracMarketDocument(BaseModel):
         metadata={
             "name": "mRID",
             "type": "Element",
-            "required": True,
             "max_length": 35,
         }
     )
@@ -863,7 +819,6 @@ class CracMarketDocument(BaseModel):
         metadata={
             "name": "revisionNumber",
             "type": "Element",
-            "required": True,
             "pattern": r"[1-9]([0-9]){0,2}",
         }
     )
@@ -871,21 +826,18 @@ class CracMarketDocument(BaseModel):
         metadata={
             "name": "type",
             "type": "Element",
-            "required": True,
         }
     )
     process_process_type: ProcessTypeList = field(
         metadata={
             "name": "process.processType",
             "type": "Element",
-            "required": True,
         }
     )
     doc_status: ActionStatus = field(
         metadata={
             "name": "docStatus",
             "type": "Element",
-            "required": True,
         }
     )
     status: None | ActionStatus = field(
@@ -898,35 +850,30 @@ class CracMarketDocument(BaseModel):
         metadata={
             "name": "sender_MarketParticipant.mRID",
             "type": "Element",
-            "required": True,
         }
     )
     sender_market_participant_market_role_type: RoleTypeList = field(
         metadata={
             "name": "sender_MarketParticipant.marketRole.type",
             "type": "Element",
-            "required": True,
         }
     )
     receiver_market_participant_m_rid: PartyIdString = field(
         metadata={
             "name": "receiver_MarketParticipant.mRID",
             "type": "Element",
-            "required": True,
         }
     )
     receiver_market_participant_market_role_type: RoleTypeList = field(
         metadata={
             "name": "receiver_MarketParticipant.marketRole.type",
             "type": "Element",
-            "required": True,
         }
     )
     created_date_time: str = field(
         metadata={
             "name": "createdDateTime",
             "type": "Element",
-            "required": True,
             "pattern": r"((([0-9]{4})[\-](0[13578]|1[02])[\-](0[1-9]|[12][0-9]|3[01])|([0-9]{4})[\-]((0[469])|(11))[\-](0[1-9]|[12][0-9]|30))T(([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9])Z)|(([13579][26][02468][048]|[13579][01345789](0)[48]|[13579][01345789][2468][048]|[02468][048][02468][048]|[02468][1235679](0)[48]|[02468][1235679][2468][048]|[0-9][0-9][13579][26])[\-](02)[\-](0[1-9]|1[0-9]|2[0-9])T(([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9])Z)|(([13579][26][02468][1235679]|[13579][01345789](0)[01235679]|[13579][01345789][2468][1235679]|[02468][048][02468][1235679]|[02468][1235679](0)[01235679]|[02468][1235679][2468][1235679]|[0-9][0-9][13579][01345789])[\-](02)[\-](0[1-9]|1[0-9]|2[0-8])T(([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9])Z)",
         }
     )
@@ -934,14 +881,12 @@ class CracMarketDocument(BaseModel):
         metadata={
             "name": "time_Period.timeInterval",
             "type": "Element",
-            "required": True,
         }
     )
     domain_m_rid: AreaIdString = field(
         metadata={
             "name": "domain.mRID",
             "type": "Element",
-            "required": True,
         }
     )
     time_series: list[TimeSeries] = field(
