@@ -4,9 +4,7 @@ from urllib.parse import urljoin
 from bs4 import BeautifulSoup
 import requests
 
-PAGE_URL = (
-    "https://www.entsoe.eu/publications/electronic-data-interchange-edi-library/"
-)
+PAGE_URL = "https://www.entsoe.eu/publications/electronic-data-interchange-edi-library/"
 SEARCH_TEXT = "EIC data exchange"
 OUTPUT_PATH = Path("xsd_schema.zip")
 
