@@ -14,7 +14,7 @@ from .codes import (
     StandardCategoryTypeList,
     StandardClassificationTypeList,
     StandardCodingSchemeTypeList,
-    StandardconnectionCategoryTypeList,
+    StandardConnectionCategoryTypeList,
     StandardContractTypeList,
     StandardCoordinateSystemTypeList,
     StandardCurrencyTypeList,
@@ -61,6 +61,7 @@ __all__ = [
     "StandardCategoryTypeList",
     "StandardClassificationTypeList",
     "StandardCodingSchemeTypeList",
+    "StandardConnectionCategoryTypeList",
     "StandardContractTypeList",
     "StandardCoordinateSystemTypeList",
     "StandardCurrencyTypeList",
@@ -95,5 +96,4 @@ __all__ = [
     "StandardUnitMultiplier",
     "StandardUnitOfMeasureTypeList",
     "StandardUnitSymbol",
-    "StandardconnectionCategoryTypeList",
 ]

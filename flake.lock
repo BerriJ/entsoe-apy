@@ -2,16 +2,16 @@
   "nodes": {
     "nixpkgs": {
       "locked": {
-        "lastModified": 1793582901,
-        "narHash": "sha256-WDValiY9se78X2Wh7aWWaq/c7HN29U555+OKbHEzYrw=",
-        "owner": "NixOS",
+        "lastModified": 1797583371,
+        "narHash": "sha256-8FCh4vgjOsseWn3MY9i+prYv/0cyPeGWOwk93dFyqxo=",
+        "owner": "r-ryantm",
         "repo": "nixpkgs",
-        "rev": "5c9de89ec55bff981cb8da1a4ee92b10f1438ffc",
+        "rev": "6b9f6ba572621c02e499ff4f9c3c2e4527a44e32",
         "type": "github"
       },
       "original": {
-        "owner": "NixOS",
-        "ref": "nixpkgs-unstable",
+        "owner": "r-ryantm",
+        "ref": "auto-update/python3Packages.xsdata-pydantic",
         "repo": "nixpkgs",
         "type": "github"
       }

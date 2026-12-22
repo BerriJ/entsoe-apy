@@ -1,5 +1,7 @@
 #!/bin/sh
 
+set -eu
+
 echo "Downloading XSD files..."
 python3 misc/download_xsd.py
 echo "Extracting XSD files..."

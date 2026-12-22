@@ -29,70 +29,70 @@ from .cim4eu_esmp_ns_activationdocument_6_5 import (
     TimeSeries as Activationdocument5TimeSeries,
 )
 from .cim4eu_esmp_ns_cnedocument_2_6 import (
-    ActionStatus as Cim4EuEsmpNsCnedocument26ActionStatus,
+    ActionStatus as Type6ActionStatus,
 )
 from .cim4eu_esmp_ns_cnedocument_2_6 import (
-    AdditionalConstraintRegisteredResource as Cim4EuEsmpNsCnedocument26AdditionalConstraintRegisteredResource,
+    AdditionalConstraintRegisteredResource as Type6AdditionalConstraintRegisteredResource,
 )
 from .cim4eu_esmp_ns_cnedocument_2_6 import (
-    AdditionalConstraintSeries as Cim4EuEsmpNsCnedocument26AdditionalConstraintSeries,
+    AdditionalConstraintSeries as Type6AdditionalConstraintSeries,
 )
 from .cim4eu_esmp_ns_cnedocument_2_6 import (
-    Analog as Cim4EuEsmpNsCnedocumentAnalog,
+    Analog as Type6Analog,
 )
 from .cim4eu_esmp_ns_cnedocument_2_6 import (
     AreaIdString as Cnedocument2AreaIdString,
 )
 from .cim4eu_esmp_ns_cnedocument_2_6 import (
-    BorderSeries as Cim4EuEsmpNsCnedocument26BorderSeries,
+    BorderSeries as Type6BorderSeries,
 )
 from .cim4eu_esmp_ns_cnedocument_2_6 import (
-    ConstraintSeries as Cim4EuEsmpNsCnedocument26ConstraintSeries,
+    ConstraintSeries as Type6ConstraintSeries,
 )
 from .cim4eu_esmp_ns_cnedocument_2_6 import (
-    ContingencyRegisteredResource as Cim4EuEsmpNsCnedocument26ContingencyRegisteredResource,
+    ContingencyRegisteredResource as Type6ContingencyRegisteredResource,
 )
 from .cim4eu_esmp_ns_cnedocument_2_6 import (
-    ContingencySeries as Cim4EuEsmpNsCnedocument26ContingencySeries,
+    ContingencySeries as Type6ContingencySeries,
 )
 from .cim4eu_esmp_ns_cnedocument_2_6 import (
-    CriticalNetworkElementMarketDocument as Cim4EuEsmpNsCnedocument26CriticalNetworkElementMarketDocument,
+    CriticalNetworkElementMarketDocument as Type6CriticalNetworkElementMarketDocument,
 )
 from .cim4eu_esmp_ns_cnedocument_2_6 import (
     EsmpDateTimeInterval as Cnedocument2EsmpDateTimeInterval,
 )
 from .cim4eu_esmp_ns_cnedocument_2_6 import (
-    MarketDocument as Cim4EuEsmpNsCnedocument26MarketDocument,
+    MarketDocument as Type6MarketDocument,
 )
 from .cim4eu_esmp_ns_cnedocument_2_6 import (
-    MonitoredRegisteredResource as Cim4EuEsmpNsCnedocument26MonitoredRegisteredResource,
+    MonitoredRegisteredResource as Type6MonitoredRegisteredResource,
 )
 from .cim4eu_esmp_ns_cnedocument_2_6 import (
-    MonitoredSeries as Cim4EuEsmpNsCnedocument26MonitoredSeries,
+    MonitoredSeries as Type6MonitoredSeries,
 )
 from .cim4eu_esmp_ns_cnedocument_2_6 import (
     PartyIdString as Cnedocument2PartyIdString,
 )
 from .cim4eu_esmp_ns_cnedocument_2_6 import (
-    PartyMarketParticipant as Cim4EuEsmpNsCnedocument6PartyMarketParticipant,
+    PartyMarketParticipant as Type6PartyMarketParticipant,
 )
 from .cim4eu_esmp_ns_cnedocument_2_6 import (
     Point as Cnedocument2Point,
 )
 from .cim4eu_esmp_ns_cnedocument_2_6 import (
-    PtdfDomain as Cim4EuEsmpNsCnedocument26PtdfDomain,
+    PtdfDomain as Type6PtdfDomain,
 )
 from .cim4eu_esmp_ns_cnedocument_2_6 import (
     Reason as Cnedocument2Reason,
 )
 from .cim4eu_esmp_ns_cnedocument_2_6 import (
-    RegisteredResourceReason as Cim4EuEsmpNsCnedocument26RegisteredResourceReason,
+    RegisteredResourceReason as Type6RegisteredResourceReason,
 )
 from .cim4eu_esmp_ns_cnedocument_2_6 import (
-    RemedialActionRegisteredResource as Cim4EuEsmpNsCnedocument26RemedialActionRegisteredResource,
+    RemedialActionRegisteredResource as Type6RemedialActionRegisteredResource,
 )
 from .cim4eu_esmp_ns_cnedocument_2_6 import (
-    RemedialActionSeries as Cim4EuEsmpNsCnedocument26RemedialActionSeries,
+    RemedialActionSeries as Type6RemedialActionSeries,
 )
 from .cim4eu_esmp_ns_cnedocument_2_6 import (
     ResourceIdString as Cnedocument2ResourceIdString,
@@ -101,13 +101,94 @@ from .cim4eu_esmp_ns_cnedocument_2_6 import (
     SeriesPeriod as Cnedocument2SeriesPeriod,
 )
 from .cim4eu_esmp_ns_cnedocument_2_6 import (
-    SeriesReason as Cim4EuEsmpNsCnedocument26SeriesReason,
+    SeriesReason as Type6SeriesReason,
 )
 from .cim4eu_esmp_ns_cnedocument_2_6 import (
-    SharedDomain as Cim4EuEsmpNsCnedocument26SharedDomain,
+    SharedDomain as Type6SharedDomain,
 )
 from .cim4eu_esmp_ns_cnedocument_2_6 import (
     TimeSeries as Cnedocument2TimeSeries,
+)
+from .cim4eu_esmp_ns_cnedocument_2_7 import (
+    ActionStatus as Type7ActionStatus,
+)
+from .cim4eu_esmp_ns_cnedocument_2_7 import (
+    AdditionalConstraintRegisteredResource as Type7AdditionalConstraintRegisteredResource,
+)
+from .cim4eu_esmp_ns_cnedocument_2_7 import (
+    AdditionalConstraintSeries as Type7AdditionalConstraintSeries,
+)
+from .cim4eu_esmp_ns_cnedocument_2_7 import (
+    Analog as Type7Analog,
+)
+from .cim4eu_esmp_ns_cnedocument_2_7 import (
+    AreaIdString as Type7AreaIdString,
+)
+from .cim4eu_esmp_ns_cnedocument_2_7 import (
+    BorderSeries as Type7BorderSeries,
+)
+from .cim4eu_esmp_ns_cnedocument_2_7 import (
+    ConstraintSeries as Type7ConstraintSeries,
+)
+from .cim4eu_esmp_ns_cnedocument_2_7 import (
+    ContingencyRegisteredResource as Type7ContingencyRegisteredResource,
+)
+from .cim4eu_esmp_ns_cnedocument_2_7 import (
+    ContingencySeries as Type7ContingencySeries,
+)
+from .cim4eu_esmp_ns_cnedocument_2_7 import (
+    CriticalNetworkElementMarketDocument as Type7CriticalNetworkElementMarketDocument,
+)
+from .cim4eu_esmp_ns_cnedocument_2_7 import (
+    EsmpDateTimeInterval as Type7EsmpDateTimeInterval,
+)
+from .cim4eu_esmp_ns_cnedocument_2_7 import (
+    MarketDocument as Type7MarketDocument,
+)
+from .cim4eu_esmp_ns_cnedocument_2_7 import (
+    MonitoredRegisteredResource as Type7MonitoredRegisteredResource,
+)
+from .cim4eu_esmp_ns_cnedocument_2_7 import (
+    MonitoredSeries as Type7MonitoredSeries,
+)
+from .cim4eu_esmp_ns_cnedocument_2_7 import (
+    PartyIdString as Type7PartyIdString,
+)
+from .cim4eu_esmp_ns_cnedocument_2_7 import (
+    PartyMarketParticipant as Type7PartyMarketParticipant,
+)
+from .cim4eu_esmp_ns_cnedocument_2_7 import (
+    Point as Type7Point,
+)
+from .cim4eu_esmp_ns_cnedocument_2_7 import (
+    PtdfDomain as Type7PtdfDomain,
+)
+from .cim4eu_esmp_ns_cnedocument_2_7 import (
+    Reason as Type7Reason,
+)
+from .cim4eu_esmp_ns_cnedocument_2_7 import (
+    RegisteredResourceReason as Type7RegisteredResourceReason,
+)
+from .cim4eu_esmp_ns_cnedocument_2_7 import (
+    RemedialActionRegisteredResource as Type7RemedialActionRegisteredResource,
+)
+from .cim4eu_esmp_ns_cnedocument_2_7 import (
+    RemedialActionSeries as Type7RemedialActionSeries,
+)
+from .cim4eu_esmp_ns_cnedocument_2_7 import (
+    ResourceIdString as Type7ResourceIdString,
+)
+from .cim4eu_esmp_ns_cnedocument_2_7 import (
+    SeriesPeriod as Type7SeriesPeriod,
+)
+from .cim4eu_esmp_ns_cnedocument_2_7 import (
+    SeriesReason as Type7SeriesReason,
+)
+from .cim4eu_esmp_ns_cnedocument_2_7 import (
+    SharedDomain as Type7SharedDomain,
+)
+from .cim4eu_esmp_ns_cnedocument_2_7 import (
+    TimeSeries as Type7TimeSeries,
 )
 from .cim4eu_esmp_ns_measurementdatadocument_1_2 import (
     AccountingPoint as Measurementdatadocument12AccountingPoint,
@@ -1955,7 +2036,7 @@ from .iec62325_451_6_configuration_v3_1 import (
     TimeSeries as Type1TimeSeries,
 )
 from .iec62325_451_6_configuration_v3_2 import (
-    Analog as Iec62325451ConfigurationV3Analog,
+    Analog as Iec623254516ConfigurationV3Analog,
 )
 from .iec62325_451_6_configuration_v3_2 import (
     AreaIdString as Type2AreaIdString,
@@ -6699,33 +6780,60 @@ __all__ = [
     "Activationdocument5ResourceIdString",
     "Activationdocument5SeriesPeriod",
     "Activationdocument5TimeSeries",
-    "Cim4EuEsmpNsCnedocument26ActionStatus",
-    "Cim4EuEsmpNsCnedocument26AdditionalConstraintRegisteredResource",
-    "Cim4EuEsmpNsCnedocument26AdditionalConstraintSeries",
-    "Cim4EuEsmpNsCnedocumentAnalog",
+    "Type6ActionStatus",
+    "Type6AdditionalConstraintRegisteredResource",
+    "Type6AdditionalConstraintSeries",
+    "Type6Analog",
     "Cnedocument2AreaIdString",
-    "Cim4EuEsmpNsCnedocument26BorderSeries",
-    "Cim4EuEsmpNsCnedocument26ConstraintSeries",
-    "Cim4EuEsmpNsCnedocument26ContingencyRegisteredResource",
-    "Cim4EuEsmpNsCnedocument26ContingencySeries",
-    "Cim4EuEsmpNsCnedocument26CriticalNetworkElementMarketDocument",
+    "Type6BorderSeries",
+    "Type6ConstraintSeries",
+    "Type6ContingencyRegisteredResource",
+    "Type6ContingencySeries",
+    "Type6CriticalNetworkElementMarketDocument",
     "Cnedocument2EsmpDateTimeInterval",
-    "Cim4EuEsmpNsCnedocument26MarketDocument",
-    "Cim4EuEsmpNsCnedocument26MonitoredRegisteredResource",
-    "Cim4EuEsmpNsCnedocument26MonitoredSeries",
-    "Cim4EuEsmpNsCnedocument26PtdfDomain",
+    "Type6MarketDocument",
+    "Type6MonitoredRegisteredResource",
+    "Type6MonitoredSeries",
+    "Type6PtdfDomain",
     "Cnedocument2PartyIdString",
-    "Cim4EuEsmpNsCnedocument6PartyMarketParticipant",
+    "Type6PartyMarketParticipant",
     "Cnedocument2Point",
     "Cnedocument2Reason",
-    "Cim4EuEsmpNsCnedocument26RegisteredResourceReason",
-    "Cim4EuEsmpNsCnedocument26RemedialActionRegisteredResource",
-    "Cim4EuEsmpNsCnedocument26RemedialActionSeries",
+    "Type6RegisteredResourceReason",
+    "Type6RemedialActionRegisteredResource",
+    "Type6RemedialActionSeries",
     "Cnedocument2ResourceIdString",
     "Cnedocument2SeriesPeriod",
-    "Cim4EuEsmpNsCnedocument26SeriesReason",
-    "Cim4EuEsmpNsCnedocument26SharedDomain",
+    "Type6SeriesReason",
+    "Type6SharedDomain",
     "Cnedocument2TimeSeries",
+    "Type7ActionStatus",
+    "Type7AdditionalConstraintRegisteredResource",
+    "Type7AdditionalConstraintSeries",
+    "Type7Analog",
+    "Type7AreaIdString",
+    "Type7BorderSeries",
+    "Type7ConstraintSeries",
+    "Type7ContingencyRegisteredResource",
+    "Type7ContingencySeries",
+    "Type7CriticalNetworkElementMarketDocument",
+    "Type7EsmpDateTimeInterval",
+    "Type7MarketDocument",
+    "Type7MonitoredRegisteredResource",
+    "Type7MonitoredSeries",
+    "Type7PtdfDomain",
+    "Type7PartyIdString",
+    "Type7PartyMarketParticipant",
+    "Type7Point",
+    "Type7Reason",
+    "Type7RegisteredResourceReason",
+    "Type7RemedialActionRegisteredResource",
+    "Type7RemedialActionSeries",
+    "Type7ResourceIdString",
+    "Type7SeriesPeriod",
+    "Type7SeriesReason",
+    "Type7SharedDomain",
+    "Type7TimeSeries",
     "Measurementdatadocument12AccountingPoint",
     "Measurementdatadocument1AreaIdString",
     "Measurementdatadocument1EsmpDateTimeInterval",
@@ -7341,7 +7449,7 @@ __all__ = [
     "Type1ProviderMarketParticipant",
     "Type1ResourceIdString",
     "Type1TimeSeries",
-    "Iec62325451ConfigurationV3Analog",
+    "Iec623254516ConfigurationV3Analog",
     "Type2AreaIdString",
     "Type2ConfigurationMarketDocument",
     "Type2ControlAreaDomain",

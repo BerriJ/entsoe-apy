@@ -1,11 +1,11 @@
 from __future__ import annotations
 
-from enum import Enum
+from enum import StrEnum
 
 __NAMESPACE__ = "urn:entsoe.eu:wgedi:codelists"
 
 
-class AllocationModeTypeList(Enum):
+class AllocationModeTypeList(StrEnum):
     """
     :cvar A01: <CodeDescription xmlns=""> <Title>Order by price with pro
         rata</Title> <Definition>The allocation method is by price with
@@ -28,7 +28,7 @@ class AllocationModeTypeList(Enum):
     A04 = "A04"
 
 
-class AnalogTypeList(Enum):
+class AnalogTypeList(StrEnum):
     """
     :cvar A01: <CodeDescription xmlns=""> <Title>Flow</Title>
         <Definition>This is the computed flow for the monitored element
@@ -217,6 +217,25 @@ class AnalogTypeList(Enum):
         non-costly remedial actions</Title> <Definition>Negative
         expected flow change due to non-costly remedial
         actions.</Definition> </CodeDescription>
+    :cvar A43: <CodeDescription xmlns=""> <Title>Maximum flow from
+        technical limits (F_max)</Title> <Definition>Maximum admissible
+        flow per critical network element and contingency due to
+        technical limits.</Definition> </CodeDescription>
+    :cvar A44: <CodeDescription xmlns=""> <Title>Maximum flow from flow-
+        based domain limitations (MaxFlow)</Title> <Definition>Maximum
+        flow per critical network element and contingency due to
+        limitations imposed by the calculated flow-based
+        domain.</Definition> </CodeDescription>
+    :cvar A45: <CodeDescription xmlns=""> <Title>Minimum flow from flow-
+        based domain limitations (MinFlow)</Title> <Definition>Minimum
+        flow per critical network element and contingency due to
+        limitations imposed by the calculated flow-based
+        domain.</Definition> </CodeDescription>
+    :cvar A46: <CodeDescription xmlns=""> <Title>Flow due to
+        countertrading</Title> <Definition>Flow per critical network
+        element and contingency resulting from previously allocated
+        cross-zonal capacities due to countertrading.</Definition>
+        </CodeDescription>
     """
 
     A01 = "A01"
@@ -261,9 +280,13 @@ class AnalogTypeList(Enum):
     A40 = "A40"
     A41 = "A41"
     A42 = "A42"
+    A43 = "A43"
+    A44 = "A44"
+    A45 = "A45"
+    A46 = "A46"
 
 
-class AreaTypeList(Enum):
+class AreaTypeList(StrEnum):
     """
     :cvar A01: <CodeDescription xmlns=""> <Title>Bidding Zone</Title>
         <Definition>A Bidding Zone (BZ) is the largest geographical area
@@ -545,7 +568,7 @@ class AreaTypeList(Enum):
     A41 = "A41"
 
 
-class AssetTypeList(Enum):
+class AssetTypeList(StrEnum):
     """
     :cvar A01: <CodeDescription xmlns=""> <Title>Tie line</Title>
         <Definition>A high voltage line used for cross border energy
@@ -1020,7 +1043,7 @@ class AssetTypeList(Enum):
     B76 = "B76"
 
 
-class AuctionTypeList(Enum):
+class AuctionTypeList(StrEnum):
     """
     :cvar A01: <CodeDescription xmlns=""> <Title>Implicit</Title>
         <Definition>The auction is an implicit auction.</Definition>
@@ -1060,7 +1083,7 @@ class AuctionTypeList(Enum):
     A08 = "A08"
 
 
-class BusinessTypeList(Enum):
+class BusinessTypeList(StrEnum):
     """
     :cvar A01: <CodeDescription xmlns=""> <Title>Production</Title>
         <Definition>The nature of the business being described is
@@ -2535,7 +2558,7 @@ class BusinessTypeList(Enum):
     C96 = "C96"
 
 
-class CategoryTypeList(Enum):
+class CategoryTypeList(StrEnum):
     """
     :cvar A01: <CodeDescription xmlns=""> <Title>Base</Title>
         <Definition>The auction is for a base period.</Definition>
@@ -2557,7 +2580,7 @@ class CategoryTypeList(Enum):
     A04 = "A04"
 
 
-class ClassificationTypeList(Enum):
+class ClassificationTypeList(StrEnum):
     """
     :cvar A01: <CodeDescription xmlns=""> <Title>Detail type </Title>
         <Definition>The Time Series content provides detailed
@@ -2571,7 +2594,7 @@ class ClassificationTypeList(Enum):
     A02 = "A02"
 
 
-class CodingSchemeTypeList(Enum):
+class CodingSchemeTypeList(StrEnum):
     """
     :cvar A01: <CodeDescription xmlns=""> <Title>EIC</Title>
         <Definition>The coding scheme is the Energy Identification
@@ -2789,7 +2812,7 @@ class CodingSchemeTypeList(Enum):
     NUA = "NUA"
 
 
-class ContractTypeList(Enum):
+class ContractTypeList(StrEnum):
     """
     :cvar A01: <CodeDescription xmlns=""> <Title>Daily contract</Title>
         <Definition>The condition under which capacity is allocated and
@@ -2874,7 +2897,7 @@ class ContractTypeList(Enum):
     A16 = "A16"
 
 
-class CoordinateSystemTypeList(Enum):
+class CoordinateSystemTypeList(StrEnum):
     """
     :cvar A01: <CodeDescription xmlns=""> <Title>ED50</Title>
         <Definition>ED 50 (European Datum 1950) is a geodetic datum
@@ -2905,7 +2928,7 @@ class CoordinateSystemTypeList(Enum):
     A04 = "A04"
 
 
-class CurrencyTypeList(Enum):
+class CurrencyTypeList(StrEnum):
     """
     :cvar BAM: <CodeDescription xmlns=""> <Title>Bosnian convertible
         marka</Title> <Definition>The Legal tender of Bosnia and
@@ -3003,7 +3026,7 @@ class CurrencyTypeList(Enum):
     USD = "USD"
 
 
-class CurveTypeList(Enum):
+class CurveTypeList(StrEnum):
     """
     :cvar A01: <CodeDescription xmlns=""> <Title>Sequential fixed size
         block</Title> <Definition>The curve is made of successive
@@ -3040,7 +3063,7 @@ class CurveTypeList(Enum):
     A05 = "A05"
 
 
-class DirectionTypeList(Enum):
+class DirectionTypeList(StrEnum):
     """
     :cvar A01: <CodeDescription xmlns=""> <Title>UP</Title>
         <Definition>Up signifies that the available power can be used by
@@ -3064,7 +3087,7 @@ class DirectionTypeList(Enum):
     A04 = "A04"
 
 
-class EnergyProductTypeList(Enum):
+class EnergyProductTypeList(StrEnum):
     """
     :cvar VALUE_8716867000016: <CodeDescription xmlns=""> <Title>Active
         power</Title> <Definition>The product of voltage and the in-
@@ -3117,7 +3140,7 @@ class EnergyProductTypeList(Enum):
     VALUE_8716867009911 = "8716867009911"
 
 
-class FlowCommodityOptionTypeList(Enum):
+class FlowCommodityOptionTypeList(StrEnum):
     """
     :cvar E17: <CodeDescription xmlns=""> <Title>Consumption</Title>
         <Definition>The coded identification of the type of entity, e.g.
@@ -3140,7 +3163,7 @@ class FlowCommodityOptionTypeList(Enum):
     E20 = "E20"
 
 
-class FuelTypeList(Enum):
+class FuelTypeList(StrEnum):
     """
     :cvar A01: <CodeDescription xmlns=""> <Title>Unspecified</Title>
         <Definition>Fuel that cannot be associated with any of available
@@ -3404,7 +3427,7 @@ class FuelTypeList(Enum):
     A55 = "A55"
 
 
-class HvdcmodeTypeList(Enum):
+class HvdcmodeTypeList(StrEnum):
     """
     :cvar A01: <CodeDescription xmlns=""> <Title>Setpoint
         schedule</Title> <Definition>The code for the "power setpoint"
@@ -3424,7 +3447,7 @@ class HvdcmodeTypeList(Enum):
     A03 = "A03"
 
 
-class IndicatorTypeList(Enum):
+class IndicatorTypeList(StrEnum):
     """
     :cvar A01: <CodeDescription xmlns=""> <Title>YES</Title>
         <Definition>A positive indication.</Definition>
@@ -3438,7 +3461,7 @@ class IndicatorTypeList(Enum):
     A02 = "A02"
 
 
-class MarketProductTypeList(Enum):
+class MarketProductTypeList(StrEnum):
     """
     :cvar A01: <CodeDescription xmlns=""> <Title>Standard balancing
         product</Title> <Definition>A harmonised balancing product
@@ -3511,12 +3534,30 @@ class MarketProductTypeList(Enum):
         Frequency Containment Reserve (FCR) market for entities that can
         provide continuous response and comply with dynamic
         requirements.</Definition> </CodeDescription>
-    :cvar A15: <CodeDescription xmlns=""> <Title>RedispatchA15)</Title>
-        <Definition>Indicates the redispatch product.</Definition>
+    :cvar A15: <CodeDescription xmlns=""> <Title>Deprecated
+        (Redispatch)</Title> <Definition>Deprecated (Added by mistake,
+        hence not to be used: "Indicates the redispatch
+        product").</Definition> </CodeDescription>
+    :cvar A16: <CodeDescription xmlns=""> <Title>Deprecated (Capacity
+        Steering)</Title> <Definition>Deprecated (Added by mistake,
+        hence not to be used: "Indicates the capacity steering
+        product").</Definition> </CodeDescription>
+    :cvar A17: <CodeDescription xmlns=""> <Title>Specific mFRR product
+        eligible for scheduled activation</Title> <Definition>Specific
+        mFRR product eligible for scheduled activation.</Definition>
         </CodeDescription>
-    :cvar A16: <CodeDescription xmlns=""> <Title>Capacity
-        Steering</Title> <Definition>Indicates the capacity steering
-        product.</Definition> </CodeDescription>
+    :cvar A18: <CodeDescription xmlns=""> <Title>Specific mFRR product
+        eligible for direct and scheduled activation</Title>
+        <Definition>Specific mFRR product eligible for direct and
+        scheduled activation.</Definition> </CodeDescription>
+    :cvar A19: <CodeDescription xmlns=""> <Title>Local mFRR product
+        eligible for scheduled activation</Title> <Definition>Local mFRR
+        product eligible for scheduled activation.</Definition>
+        </CodeDescription>
+    :cvar A20: <CodeDescription xmlns=""> <Title>Local mFRR product
+        eligible for direct and scheduled activation</Title>
+        <Definition>Local mFRR product eligible for direct and scheduled
+        activation.</Definition> </CodeDescription>
     """
 
     A01 = "A01"
@@ -3535,9 +3576,13 @@ class MarketProductTypeList(Enum):
     A14 = "A14"
     A15 = "A15"
     A16 = "A16"
+    A17 = "A17"
+    A18 = "A18"
+    A19 = "A19"
+    A20 = "A20"
 
 
-class MessageTypeList(Enum):
+class MessageTypeList(StrEnum):
     """
     :cvar A01: <CodeDescription xmlns=""> <Title>Balance responsible
         schedule</Title> <Definition>A schedule which has been prepared
@@ -4254,7 +4299,7 @@ class MessageTypeList(Enum):
     B52 = "B52"
 
 
-class ObjectAggregationTypeList(Enum):
+class ObjectAggregationTypeList(StrEnum):
     """
     :cvar A01: <CodeDescription xmlns=""> <Title>Area</Title>
         <Definition>The object being described concerns an
@@ -4330,7 +4375,7 @@ class ObjectAggregationTypeList(Enum):
     A16 = "A16"
 
 
-class PaymentTermsTypeList(Enum):
+class PaymentTermsTypeList(StrEnum):
     """
     :cvar A01: <CodeDescription xmlns=""> <Title>Pay as bid</Title>
         <Definition>The amount to be paid shall correspond to the amount
@@ -4348,7 +4393,7 @@ class PaymentTermsTypeList(Enum):
     A03 = "A03"
 
 
-class PriceCategoryTypeList(Enum):
+class PriceCategoryTypeList(StrEnum):
     """
     :cvar A01: <CodeDescription xmlns=""> <Title>Category 1</Title>
         <Definition>A category one price calculation is to be
@@ -4388,7 +4433,7 @@ class PriceCategoryTypeList(Enum):
     A08 = "A08"
 
 
-class PriceComponentTypeList(Enum):
+class PriceComponentTypeList(StrEnum):
     """
     :cvar A01: <CodeDescription xmlns=""> <Title>Scarcity</Title>
         <Definition>A scarcity component to be used in nationally
@@ -4408,7 +4453,7 @@ class PriceComponentTypeList(Enum):
     A03 = "A03"
 
 
-class PriceDirectionTypeList(Enum):
+class PriceDirectionTypeList(StrEnum):
     """
     :cvar A01: <CodeDescription xmlns=""> <Title>Expenditure.</Title>
         <Definition>Expenditure, i.e. the Impacted Area System Operator
@@ -4424,7 +4469,7 @@ class PriceDirectionTypeList(Enum):
     A02 = "A02"
 
 
-class ProcessTypeList(Enum):
+class ProcessTypeList(StrEnum):
     """
     :cvar A01: <CodeDescription xmlns=""> <Title>Day ahead</Title>
         <Definition>The information provided concerns a day ahead
@@ -4549,10 +4594,9 @@ class ProcessTypeList(Enum):
     :cvar A35: <CodeDescription xmlns=""> <Title>Network
         information</Title> <Definition>The process being described is
         for network information.</Definition> </CodeDescription>
-    :cvar A36: <CodeDescription xmlns=""> <Title>Congestion Management
-        Settlement</Title> <Definition>The information provided concerns
-        the Financial Settlement of congestion management for a given
-        period.</Definition> </CodeDescription>
+    :cvar A36: <CodeDescription xmlns=""> <Title>Creation</Title>
+        <Definition>The process being described is for the creation of
+        information.</Definition> </CodeDescription>
     :cvar A37: <CodeDescription xmlns=""> <Title>Modification</Title>
         <Definition>The process being described is for the modification
         of information.</Definition> </CodeDescription>
@@ -4693,6 +4737,10 @@ class ProcessTypeList(Enum):
     :cvar A75: <CodeDescription xmlns=""> <Title>Permission
         administration</Title> <Definition>Administration of permissions
         to access and/or use data.</Definition> </CodeDescription>
+    :cvar A76: <CodeDescription xmlns=""> <Title>Congestion Management
+        Settlement</Title> <Definition>The information provided concerns
+        the Financial Settlement of congestion management for a given
+        period.</Definition> </CodeDescription>
     """
 
     A01 = "A01"
@@ -4770,9 +4818,10 @@ class ProcessTypeList(Enum):
     A73 = "A73"
     A74 = "A74"
     A75 = "A75"
+    A76 = "A76"
 
 
-class QualityTypeList(Enum):
+class QualityTypeList(StrEnum):
     """
     :cvar A01: <CodeDescription xmlns=""> <Title>Adjusted</Title>
         <Definition>The contents of the object have been
@@ -4811,7 +4860,7 @@ class QualityTypeList(Enum):
     A07 = "A07"
 
 
-class ReasonCodeTypeList(Enum):
+class ReasonCodeTypeList(StrEnum):
     """
     :cvar VALUE_999: <CodeDescription xmlns=""> <Title>Errors not
         specifically identified </Title> <Definition>This code is used
@@ -5641,7 +5690,7 @@ class ReasonCodeTypeList(Enum):
     B85 = "B85"
 
 
-class RightsTypeList(Enum):
+class RightsTypeList(StrEnum):
     """
     :cvar A01: <CodeDescription xmlns=""> <Title>Use It Or Lose
         It</Title> <Definition>Any rights not nominated shall be
@@ -5671,7 +5720,7 @@ class RightsTypeList(Enum):
     A06 = "A06"
 
 
-class RoleTypeList(Enum):
+class RoleTypeList(StrEnum):
     """
     :cvar A01: <CodeDescription xmlns=""> <Title>Trade responsible
         party</Title> <Definition>Refer to role model definitions in the
@@ -5830,8 +5879,8 @@ class RoleTypeList(Enum):
         and the actual metered quantities.</Definition>
         </CodeDescription>
     :cvar A39: <CodeDescription xmlns=""> <Title>Data provider</Title>
-        <Definition>A party that is responsible for providing
-        information to a central authority.</Definition>
+        <Definition>A party that has a mandate to provide information to
+        other parties in the energy market.</Definition>
         </CodeDescription>
     :cvar A40: <CodeDescription xmlns=""> <Title>Local Issuing Office
         (LIO)</Title> <Definition>A party that is responsible for
@@ -5919,10 +5968,9 @@ class RoleTypeList(Enum):
         of metering points, making this information available to final
         customers and eligible parties in the sector, on
         request.</Definition> </CodeDescription>
-    :cvar A60: <CodeDescription xmlns=""> <Title>Data Provider</Title>
-        <Definition>A party that has a mandate to provide information to
-        other parties in the energy market.</Definition>
-        </CodeDescription>
+    :cvar A60: <CodeDescription xmlns=""> <Title>Deprecated (Data
+        Provider)</Title> <Definition>Deprecated (Use "A39 Data
+        Provider" instead)</Definition> </CodeDescription>
     :cvar WK: <CodeDescription xmlns=""> <Title>Value added network
         provider</Title> <Definition>A party that provides
         interconnectivity services in an electronic data interchange
@@ -5992,7 +6040,7 @@ class RoleTypeList(Enum):
     WK = "WK"
 
 
-class SettlementMethodTypeList(Enum):
+class SettlementMethodTypeList(StrEnum):
     """
     :cvar E01: <CodeDescription xmlns=""> <Title>Profiled</Title>
         <Definition>The settlement method regards profiled metered
@@ -6007,7 +6055,7 @@ class SettlementMethodTypeList(Enum):
     E02 = "E02"
 
 
-class StatusTypeList(Enum):
+class StatusTypeList(StrEnum):
     """
     :cvar A01: <CodeDescription xmlns=""> <Title>Intermediate</Title>
         <Definition>The document is in a non finalized
@@ -6346,7 +6394,7 @@ class StatusTypeList(Enum):
     A76 = "A76"
 
 
-class SubAreaTypeList(Enum):
+class SubAreaTypeList(StrEnum):
     """
     :cvar A01: <CodeDescription xmlns=""> <Title>Regional</Title>
         <Definition>The domain represents a regional grid.</Definition>
@@ -6382,7 +6430,7 @@ class SubAreaTypeList(Enum):
     A07 = "A07"
 
 
-class TarifTypeTypeList(Enum):
+class TarifTypeTypeList(StrEnum):
     """
     :cvar A01: <CodeDescription xmlns=""> <Title>Winter HT</Title>
         <Definition>Winter HT tariff.</Definition> </CodeDescription>
@@ -6409,7 +6457,7 @@ class TarifTypeTypeList(Enum):
     A07 = "A07"
 
 
-class TimeframeTypeList(Enum):
+class TimeframeTypeList(StrEnum):
     """
     :cvar A01: <CodeDescription xmlns=""> <Title>Real time</Title>
         <Definition>The information provided concerns real time
@@ -6599,7 +6647,7 @@ class TimeframeTypeList(Enum):
     A46 = "A46"
 
 
-class UnitOfMeasureTypeList(Enum):
+class UnitOfMeasureTypeList(StrEnum):
     """
     :cvar A59: <CodeDescription xmlns=""> <Title>OKTA unit</Title>
         <Definition>A unit of measurement of the cloudiness expressed in
@@ -6756,7 +6804,7 @@ class UnitOfMeasureTypeList(Enum):
     WTT = "WTT"
 
 
-class UnitSymbol(Enum):
+class UnitSymbol(StrEnum):
     """
     :cvar AMP: <CodeDescription xmlns=""> <Title>Ampere</Title>
         <Definition>The unit of electrical current in the International
@@ -6791,6 +6839,9 @@ class UnitSymbol(Enum):
     :cvar P1: <CodeDescription xmlns=""> <Title>Percent</Title>
         <Definition>A unit of proportion equal to 0.01.</Definition>
         </CodeDescription>
+    :cvar Q35: <CodeDescription xmlns=""> <Title>megawatts per
+        minute</Title> <Definition>It represents the power flow
+        raten(MV/min.</Definition> </CodeDescription>
     """
 
     AMP = "AMP"
@@ -6804,3 +6855,4 @@ class UnitSymbol(Enum):
     MVA = "MVA"
     OHM = "OHM"
     P1 = "P1"
+    Q35 = "Q35"

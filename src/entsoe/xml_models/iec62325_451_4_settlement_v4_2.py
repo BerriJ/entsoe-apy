@@ -2,9 +2,10 @@ from __future__ import annotations
 
 from decimal import Decimal
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import ConfigDict
 from xsdata.models.datatype import XmlDuration
 from xsdata_pydantic.fields import field
+from xsdata_pydantic.models import BaseModel
 
 from .urn_entsoe_eu_wgedi_codelists import (
     AssetTypeList,
@@ -69,10 +70,9 @@ class AreaIdString(BaseModel):
 
     model_config = ConfigDict(defer_build=True)
     value: str = field(
-        default="",
         metadata={
             "max_length": 18,
-        },
+        }
     )
     coding_scheme: CodingSchemeTypeList = field(
         metadata={
@@ -88,10 +88,9 @@ class MeasurementPointIdString(BaseModel):
 
     model_config = ConfigDict(defer_build=True)
     value: str = field(
-        default="",
         metadata={
             "max_length": 60,
-        },
+        }
     )
     coding_scheme: CodingSchemeTypeList = field(
         metadata={
@@ -107,10 +106,9 @@ class PartyIdString(BaseModel):
 
     model_config = ConfigDict(defer_build=True)
     value: str = field(
-        default="",
         metadata={
             "max_length": 16,
-        },
+        }
     )
     coding_scheme: CodingSchemeTypeList = field(
         metadata={

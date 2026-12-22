@@ -51,6 +51,10 @@ class StandardAnalogTypeList(Enum):
     A40 = "Raise ramp rate"
     A41 = "Negative reference flow"
     A42 = "Negative flow due to non-costly remedial actions"
+    A43 = "Maximum flow from technical limits (F_max)"
+    A44 = "Maximum flow from flow-based domain limitations (MaxFlow)"
+    A45 = "Minimum flow from flow-based domain limitations (MinFlow)"
+    A46 = "Flow due to countertrading"
 
 
 class StandardAreaTypeList(Enum):
@@ -563,7 +567,7 @@ class StandardCodingSchemeTypeList(Enum):
     NUA = "Ukraine National coding scheme"
 
 
-class StandardconnectionCategoryTypeList(Enum):
+class StandardConnectionCategoryTypeList(Enum):
     E03 = "Maximum voltage"
     E04 = "High voltage"
     E05 = "Medium voltage"
@@ -925,8 +929,12 @@ class StandardMarketProductTypeList(Enum):
     A12 = "Remedial Action Cost Sharing Polluter Pays"
     A13 = "Static product"
     A14 = "Dynamic product"
-    A15 = "RedispatchA15)"
-    A16 = "Capacity Steering"
+    A15 = "Deprecated (Redispatch)"
+    A16 = "Deprecated (Capacity Steering)"
+    A17 = "Specific mFRR product eligible for scheduled activation"
+    A18 = "Specific mFRR product eligible for direct and scheduled activation"
+    A19 = "Local mFRR product eligible for scheduled activation"
+    A20 = "Local mFRR product eligible for direct and scheduled activation"
 
 
 class StandardObjectAggregationTypeList(Enum):
@@ -1012,7 +1020,7 @@ class StandardProcessTypeList(Enum):
     A33 = "Year ahead"
     A34 = "Contracted"
     A35 = "Network information"
-    A36 = "Congestion Management Settlement"
+    A36 = "Creation"
     A37 = "Modification"
     A38 = "Deactivation process"
     A39 = "Synchronisation process"
@@ -1052,6 +1060,7 @@ class StandardProcessTypeList(Enum):
     A73 = "Coordinated capacity calculation"
     A74 = "Access to metered data"
     A75 = "Permission administration"
+    A76 = "Congestion Management Settlement"
 
 
 class StandardQualityTypeList(Enum):
@@ -1306,7 +1315,7 @@ class StandardRoleTypeList(Enum):
     A57 = "Data access provider"
     A58 = "Metered data administrator"
     A59 = "Permission administrator"
-    A60 = "Data Provider"
+    A60 = "Deprecated (Data Provider)"
     WK = "Value added network provider"
 
 
@@ -1515,6 +1524,7 @@ class StandardUnitSymbol(Enum):
     MVA = "megavolt-ampere"
     OHM = "Ohm"
     P1 = "Percent"
+    Q35 = "megawatts per minute"
 
 
 class StandardDocumentTypeList(Enum):
