@@ -45,7 +45,7 @@ class OMI(Base):
                    offset ∈ [0,4800] so paging restricted to 5000 docs max)
 
         Raises:
-            ValueError: If doc_status is not one of A05, A09, A13
+            ValueError: If doc_status is not one of A02, A05, A09, A13
             ValueError: If neither (period_start, period_end) nor
                        (period_start_update, period_end_update) are provided
 
@@ -62,7 +62,7 @@ class OMI(Base):
         """
         # Validate doc_status if provided
         if doc_status is not None:
-            valid_statuses = ["A05", "A09", "A13"]
+            valid_statuses = ["A02", "A05", "A09", "A13"]
             if doc_status not in valid_statuses:
                 raise ValueError(
                     f"doc_status must be one of {valid_statuses}, got: {doc_status}"

@@ -4,19 +4,21 @@ import pytest
 
 from entsoe.Base.Outages import Outages
 from entsoe.OMI.omi import OMI
+from entsoe.OMI.specific_params import OtherMarketInformation
 
 
 class TestEncapsulation:
     """Test that OMI and Outages classes properly use Base class encapsulation."""
 
-    def test_omi_parameter_initialization(self):
+    @pytest.mark.parametrize("omi_class", [OMI, OtherMarketInformation])
+    def test_omi_parameter_initialization(self, omi_class):
         """Test that OMI class properly initializes parameters using base
         class methods."""
-        omi = OMI(
+        omi = omi_class(
             control_area_domain="10YBE----------2",
             period_start=202301010000,
             period_end=202301020000,
-            doc_status="A05",
+            doc_status="A02",
             m_rid="test_mrid",
             offset=100,
         )
@@ -26,7 +28,7 @@ class TestEncapsulation:
         assert omi.params["periodStart"] == 202301010000
         assert omi.params["periodEnd"] == 202301020000
         assert omi.params["ControlArea_Domain"] == "10YBE----------2"
-        assert omi.params["DocStatus"] == "A05"
+        assert omi.params["DocStatus"] == "A02"
         assert omi.params["mRID"] == "test_mrid"
         assert omi.params["Offset"] == 100
 
