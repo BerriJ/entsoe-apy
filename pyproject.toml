@@ -25,7 +25,7 @@ classifiers = [
 dependencies = [
   "httpx~=0.28.1",
   "loguru~=0.7.2",
-  "xsdata-pydantic>=24.5",
+  "xsdata-pydantic>=26.12",
   "isodate>=0.7.2",
 ]
 
