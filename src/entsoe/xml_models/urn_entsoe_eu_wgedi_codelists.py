@@ -6856,17 +6856,3 @@ class UnitSymbol(StrEnum):
     OHM = "OHM"
     P1 = "P1"
     Q35 = "Q35"
-
-
-class EicTypeList(StrEnum):
-    A = "A"
-    T = "T"
-    V = "V"
-    W = "W"
-    X = "X"
-    Y = "Y"
-    Z = "Z"
-
-
-CodingSchemeType = CodingSchemeTypeList
-DocumentTypeList = MessageTypeList
